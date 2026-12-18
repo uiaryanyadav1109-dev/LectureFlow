@@ -6,23 +6,23 @@ Geniffy is a **core architectural pillar**, not an optional chatbot add-on. Ever
 
 ---
 
-## 2. Verified SDK Details & Constraints
+## 2. Verified SDK Details & Constraints (`geniffy@0.8.0`)
 
-Based on official Geniffy documentation (`npm install geniffy`):
+Verified directly against installed `geniffy@0.8.0` (`node_modules/geniffy/dist/index.d.ts`):
 
-- **Package:** `geniffy` (TypeScript/JavaScript SDK).
-- **Authentication:** `new Geniffy()` reads `process.env.GENIFFY_API_KEY` on the server. **Never expose `GENIFFY_API_KEY` in client components or `NEXT_PUBLIC_*` env vars.**
-- **Space Isolation:** `const space = client.space(\`lectureflow_user_\${userId}\`)` isolates each learner's memory space.
-- **Verified Space Methods:**
-  - `space.memories.add(content, ...)` + `space.sources.wait(source.id)` — ingests a memory/source and waits for indexing.
-  - `space.briefing({ cue })` — retrieves a synthesized briefing tailored to a topic or incoming question.
-  - `space.context(query)` — retrieves specific known facts and notes with provenance.
-  - `space.ask(question)` — asks a grounded question against verified space records (returns restraint if unsupported).
-  - `space.search(query, options)` — semantic search across stored memories.
-  - `space.sources.delete(sourceId)` — deletes a specific memory source.
-  - `space.correct(memoryId, updatedText)` — retires/corrects an outdated fact while preserving chronology.
-- **Space-Level Erasure Note:** Geniffy supports erasing a full user space (e.g., `forget_space` in Python / management API & CLI). During Phase 2 implementation, verify the exact TypeScript method signature on the installed `geniffy` package (`d.ts` definitions) or invoke Geniffy's REST management endpoint from our server module if the TS helper differs.
-- **Rate Limits & Retries:** Handle HTTP `429` and transient `5xx` errors with bounded exponential backoff + jitter on idempotent reads (`briefing`, `context`, `search`). Never blindly retry validation errors (`400`).
+- **Package:** `geniffy` (`npm install geniffy`).
+- **Authentication:** `new Geniffy({ apiKey, timeout, maxRetries })` reads `process.env.GENIFFY_API_KEY` on the server (`src/lib/geniffy/client.ts`). **Never expose `GENIFFY_API_KEY` in client components or `NEXT_PUBLIC_*` env vars.**
+- **Space Isolation:** `const space = client.space(\`lectureflow_user_\${userId}\`)` isolates each learner's memory space (max 128 chars).
+- **Verified Space & Client Methods:**
+  - `space.memories.add({ text, title, externalId, labels })` — adds a memory with structured `labels` (`Record<string, string>`) and optional `externalId` for deduplication.
+  - `space.memories.list({ kind, labels, limit })` — lists stored memories (`MemoryPage { memories, counts, total, next }`).
+  - `space.memories.delete(memoryId: number)` — permanently deletes an individual memory by numeric ID.
+  - `space.sources.delete(sourceId: string)` — deletes a source and what only it taught.
+  - `space.briefing({ cue, project, budgetChars })` — fast read-only prompt briefing tailored to a cue.
+  - `space.search(q, { limit, kind, labels })` — semantic search across stored memories.
+  - `client.forgetSpace(spaceId)` — erases everything held for a user's space.
+- **Typed Error Handling:** SDK throws `GeniffyError` subclasses (`AuthenticationError`, `RateLimitError`, `UsageLimitError`, `NotFoundError`, `BadRequestError`, `UnreadableError`, `APIConnectionError`, `InternalServerError`), mapped safely in `mapGeniffyError()`.
+- **Retries:** The SDK automatically retries reads and deletes on network errors, 408, 429, and 5xx, and retries `add` only on 429 so a retry never saves a note twice.
 
 ---
 

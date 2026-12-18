@@ -31,10 +31,10 @@ export function MarketingHeader() {
 
         <div className="hidden items-center gap-3 md:flex">
           <Button variant="ghost" asChild>
-            <Link href="/dashboard">Dashboard</Link>
+            <Link href="/login">Sign in</Link>
           </Button>
           <Button asChild>
-            <Link href="/dashboard">Start learning</Link>
+            <Link href="/signup">Start learning</Link>
           </Button>
         </div>
 
@@ -55,8 +55,11 @@ export function MarketingHeader() {
                   {item.title}
                 </Link>
               ))}
-              <Button asChild className="mt-2">
-                <Link href="/dashboard">Start learning</Link>
+              <Button variant="outline" asChild className="mt-2">
+                <Link href="/login">Sign in</Link>
+              </Button>
+              <Button asChild>
+                <Link href="/signup">Start learning</Link>
               </Button>
             </div>
           </SheetContent>

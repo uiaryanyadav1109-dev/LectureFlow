@@ -1,14 +1,20 @@
-import { Brain } from "lucide-react";
-import { SectionPlaceholder } from "@/components/shared/section-placeholder";
+import { MemoryOverview } from "@/components/memory/MemoryOverview";
+import { PageHeader } from "@/components/ui/page-header";
+import { requireUser } from "@/lib/auth/session";
+import { getMemoryOverview } from "@/services/memory/memory-management.service";
 
-export default function MemoryPage() {
+export default async function MemoryPage() {
+  const user = await requireUser();
+  const overview = await getMemoryOverview(user.id);
+
   return (
-    <SectionPlaceholder
-      title="My Memory"
-      description="Inspect and control what LectureFlow remembers in your isolated Geniffy space."
-      emptyTitle="Geniffy memory dashboard coming in a later phase"
-      emptyDescription="You will be able to inspect stored preferences, goals, and verified quiz outcomes, or forget individual memories and reset your space."
-      icon={Brain}
-    />
+    <div className="mx-auto max-w-5xl space-y-6">
+      <PageHeader
+        title="My Memory"
+        description="Inspect what LectureFlow remembers in your isolated Geniffy space, update preferences, or forget items anytime."
+        breadcrumbs={[{ label: "Overview", href: "/dashboard" }, { label: "My Memory" }]}
+      />
+      <MemoryOverview initialData={overview} />
+    </div>
   );
 }

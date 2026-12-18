@@ -11,18 +11,21 @@ import {
   CheckSquare,
   LayoutDashboard,
   Layers,
+  LogOut,
   Menu,
   MessageSquare,
   PlusCircle,
   Settings,
   Sparkles,
 } from "lucide-react";
-import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import { useRouter } from "next/navigation";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { dashboardNavItems, type NavItem } from "@/config/navigation";
+import { createClient } from "@/lib/supabase/client";
 import { cn } from "@/lib/utils/cn";
 
 const ICON_MAP: Record<NavItem["icon"], React.ComponentType<{ className?: string }>> = {
@@ -68,9 +71,45 @@ function SidebarNav({ pathname, onNavigate }: { pathname: string; onNavigate?: (
   );
 }
 
-export function DashboardShell({ children }: { children: React.ReactNode }) {
+export interface DashboardUser {
+  displayName: string;
+  email: string;
+  avatarUrl: string | null;
+}
+
+export function DashboardShell({
+  user,
+  children,
+}: {
+  user: DashboardUser;
+  children: React.ReactNode;
+}) {
   const pathname = usePathname();
+  const router = useRouter();
   const [mobileOpen, setMobileOpen] = React.useState(false);
+  const [signingOut, setSigningOut] = React.useState(false);
+
+  const initials =
+    user.displayName
+      .split(" ")
+      .filter(Boolean)
+      .slice(0, 2)
+      .map((part) => part[0]?.toUpperCase())
+      .join("") || "LF";
+
+  async function handleSignOut() {
+    if (signingOut) return;
+    setSigningOut(true);
+    try {
+      const supabase = createClient();
+      await supabase.auth.signOut();
+      await fetch("/api/auth/logout", { method: "POST" });
+      router.push("/login");
+      router.refresh();
+    } finally {
+      setSigningOut(false);
+    }
+  }
 
   const currentNav = dashboardNavItems.find((item) =>
     item.href === "/dashboard" ? pathname === "/dashboard" : pathname.startsWith(item.href)
@@ -91,14 +130,27 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
         <Separator />
         <SidebarNav pathname={pathname} />
         <Separator />
-        <div className="flex items-center gap-3 p-4">
-          <Avatar className="h-8 w-8">
-            <AvatarFallback>LF</AvatarFallback>
-          </Avatar>
-          <div className="min-w-0 flex-1">
-            <p className="truncate text-xs font-medium text-[#FAFAFA]">Learner Workspace</p>
-            <p className="truncate text-[11px] text-[#A1A1AA]">Auth pending Phase 3+</p>
+        <div className="space-y-3 p-4">
+          <div className="flex items-center gap-3">
+            <Avatar className="h-8 w-8">
+              {user.avatarUrl && <AvatarImage src={user.avatarUrl} alt={user.displayName} />}
+              <AvatarFallback>{initials}</AvatarFallback>
+            </Avatar>
+            <div className="min-w-0 flex-1">
+              <p className="truncate text-xs font-medium text-[#FAFAFA]">{user.displayName}</p>
+              <p className="truncate text-[11px] text-[#A1A1AA]">{user.email}</p>
+            </div>
           </div>
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={handleSignOut}
+            disabled={signingOut}
+            className="w-full justify-start text-[#A1A1AA] hover:text-[#FAFAFA]"
+          >
+            <LogOut className="h-4 w-4" />
+            {signingOut ? "Signing out..." : "Sign out"}
+          </Button>
         </div>
       </aside>
 
@@ -126,6 +178,19 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
                 </div>
                 <Separator />
                 <SidebarNav pathname={pathname} onNavigate={() => setMobileOpen(false)} />
+                <Separator />
+                <div className="p-3">
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    onClick={handleSignOut}
+                    disabled={signingOut}
+                    className="w-full justify-start text-[#A1A1AA] hover:text-[#FAFAFA]"
+                  >
+                    <LogOut className="h-4 w-4" />
+                    {signingOut ? "Signing out..." : "Sign out"}
+                  </Button>
+                </div>
               </SheetContent>
             </Sheet>
 
@@ -137,8 +202,8 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
           </div>
 
           <div className="flex items-center gap-3">
-            <Badge variant="outline" className="hidden sm:inline-flex">
-              Foundation Mode
+            <Badge variant="accent" className="hidden sm:inline-flex">
+              Authenticated
             </Badge>
             <Button size="sm" asChild>
               <Link href="/lectures">

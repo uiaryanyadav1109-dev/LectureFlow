@@ -21,9 +21,9 @@
   - `OPENAI_API_KEY`
   - `GENIFFY_API_KEY`
   - `YOUTUBE_API_KEY`
-  - `SUPABASE_SERVICE_ROLE_KEY` (used only for account deletion)
-- None of these are ever prefixed with `NEXT_PUBLIC_`. Only `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` are exposed to the browser.
-- Add `import "server-only";` at the top of `src/lib/ai/*`, `src/lib/geniffy/*`, and `src/lib/youtube/*` so Next.js fails the build if a client component ever imports them.
+  - `SUPABASE_SERVICE_ROLE_KEY` (isolated in `src/lib/supabase/admin.ts`, used only for admin cleanup/account deletion)
+- None of these are ever prefixed with `NEXT_PUBLIC_`. Only `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` are exposed to the browser (`src/lib/env.client.ts`).
+- Add `import "server-only";` at the top of `src/lib/env.ts`, `src/lib/supabase/admin.ts`, `src/lib/auth/session.ts`, `src/lib/ai/*`, `src/lib/geniffy/*`, and `src/lib/youtube/*` so Next.js fails the build if a client component ever imports them.
 
 ---
 

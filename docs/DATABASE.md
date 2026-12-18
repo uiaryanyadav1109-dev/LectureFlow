@@ -290,17 +290,23 @@ Actionable revision queue generated from weak topics and Geniffy context.
 
 ---
 
+### 3.14 `memory_profiles` & `memory_events` (`002_memory_tables.sql`)
+Added in Phase 4 to track per-user Geniffy space status (`active | degraded | cleared`) and non-sensitive memory operation audit events (`add | delete_item | forget_space | sync_preferences`) without storing raw memory payloads or secrets. Both enforce `auth.uid() = user_id` via RLS.
+
+---
+
 ## 4. Row Level Security (RLS) Strategy
 
-RLS is enabled on **every** table (`ALTER TABLE <table> ENABLE ROW LEVEL SECURITY;`).
+RLS is enabled on **every** table (`ALTER TABLE <table> ENABLE ROW LEVEL SECURITY;`) in `supabase/migrations/001_initial_schema.sql`.
 
-- **`profiles`:** `USING (auth.uid() = id)` and `WITH CHECK (auth.uid() = id)`.
+- **`profiles`:** `SELECT`, `INSERT`, `UPDATE`, `DELETE` all enforce `auth.uid() = id`.
 - **All other 12 tables:**
   - `SELECT`: `USING (auth.uid() = user_id)`
   - `INSERT`: `WITH CHECK (auth.uid() = user_id)`
   - `UPDATE`: `USING (auth.uid() = user_id) WITH CHECK (auth.uid() = user_id)`
   - `DELETE`: `USING (auth.uid() = user_id)`
-- **Service Role Usage:** The Supabase `service_role` key is **never** used in standard user-facing routes; it is reserved only for account-deletion cleanup if needed.
+- **Triggers:** `handle_new_user()` auto-creates `profiles` and `learner_preferences` rows on `auth.users` insert; `set_updated_at()` maintains `updated_at` timestamps.
+- **Service Role Usage:** `SUPABASE_SERVICE_ROLE_KEY` is isolated in `src/lib/supabase/admin.ts` (`server-only`) and is never used in standard user-facing queries.
 
 ---
 

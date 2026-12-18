@@ -66,3 +66,31 @@ export interface RevisionTask {
   status: "pending" | "completed" | "dismissed";
   created_at: string;
 }
+
+export interface MemoryProfile {
+  id: string;
+  user_id: string;
+  geniffy_space_id: string;
+  status: "active" | "degraded" | "cleared";
+  last_synced_at: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface MemoryEvent {
+  id: string;
+  user_id: string;
+  category:
+    | "learning_preference"
+    | "learning_goal"
+    | "topic_progress"
+    | "learning_history"
+    | "explicit_instruction"
+    | "system";
+  source: string;
+  source_id: string | null;
+  operation: "add" | "delete_item" | "forget_space" | "sync_preferences";
+  status: "succeeded" | "failed" | "skipped";
+  error_code: string | null;
+  created_at: string;
+}

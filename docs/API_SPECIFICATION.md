@@ -170,18 +170,32 @@ All endpoints live under `/api/*` in Next.js App Router. Every protected route r
 ### `GET /api/memory`
 
 - **Auth:** Required.
-- **Behavior:** Queries user's Geniffy space (`recall(userId, "")` / space listing) to display stored memories and categories.
-- **Response (`200`):** `{ spaceId, memories: MemoryItem[] }`.
+- **Behavior:** Queries the authenticated user's Geniffy space (`space.memories.list`) plus `learner_preferences` and `memory_events` from Supabase.
+- **Response (`200`):** `{ data: MemoryOverviewData }`.
 
-### `DELETE /api/memory/[sourceId]`
+### `POST /api/memory/search`
 
 - **Auth:** Required.
-- **Behavior:** Calls `forget(userId, sourceId)`.
-- **Response (`200`):** `{ deleted: true }`.
+- **Request Body:** `{ query: string, category?: MemoryCategory, limit?: number }`.
+- **Response (`200`):** `{ data: { results: NormalizedMemoryItem[] } }`.
+
+### `POST /api/memory/preferences`
+
+- **Auth:** Required.
+- **Request Body:** `{ explanationStyle, difficultyLevel, sessionMinutes, learningGoals, preferredLanguage?, explicitInstruction? }`.
+- **Behavior:** Upserts `learner_preferences` in Supabase and syncs confirmed preferences/goals to Geniffy.
+- **Response (`200`):** `{ data: { preferencesSaved: true, geniffySynced: boolean, geniffyError: string | null } }`.
+
+### `POST /api/memory/forget`
+
+- **Auth:** Required.
+- **Request Body:** `{ memoryId?: number, sourceId?: string }`.
+- **Behavior:** Deletes individual memory (`space.memories.delete(memoryId)` or `space.sources.delete(sourceId)`).
+- **Response (`200`):** `{ data: { deleted: true } }`.
 
 ### `DELETE /api/memory` ("Forget Me")
 
 - **Auth:** Required.
 - **Request Body:** `{ confirm: "FORGET_ALL" }`.
-- **Behavior:** Calls `forgetAll(userId)` to erase the user's Geniffy space.
-- **Response (`200`):** `{ purged: true }`.
+- **Behavior:** Calls `client.forgetSpace(spaceId)` to erase the user's Geniffy space and clears `learning_goals` in `learner_preferences`.
+- **Response (`200`):** `{ data: { purged: true } }`.

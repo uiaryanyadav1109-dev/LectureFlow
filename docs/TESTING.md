@@ -26,6 +26,9 @@
    - `spaceFor(userId)` always produces `lectureflow_user_<userId>`.
    - `remember()` formats category and verified metadata.
    - `getBriefing()` returns `""` on mocked SDK timeout/error instead of crashing AI Tutor.
+5. **Authentication Validation & Route Protection (`auth-validation.test.ts`, `auth-middleware.test.ts`):**
+   - Validates Sign Up (password strength, confirmation match, terms agreement), Login, Forgot Password, Reset Password, and Profile Update Zod schemas.
+   - Verifies `updateSession` redirects unauthenticated requests from `/dashboard` to `/login?redirectTo=...` and redirects authenticated users away from `/login`.
 
 ---
 
