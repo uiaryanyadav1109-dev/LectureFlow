@@ -37,13 +37,7 @@ const ICON_MAP: Record<NavItem["icon"], React.ComponentType<{ className?: string
   settings: Settings,
 };
 
-function SidebarNav({
-  pathname,
-  onNavigate,
-}: {
-  pathname: string;
-  onNavigate?: () => void;
-}) {
+function SidebarNav({ pathname, onNavigate }: { pathname: string; onNavigate?: () => void }) {
   return (
     <nav className="flex-1 space-y-1 p-3" aria-label="Dashboard Navigation">
       {dashboardNavItems.map((item) => {
@@ -138,9 +132,7 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
             <div className="flex items-center gap-2 text-sm">
               <span className="text-[#A1A1AA]">Workspace</span>
               <span className="text-[#27272A]">/</span>
-              <span className="font-medium text-[#FAFAFA]">
-                {currentNav?.title ?? "Overview"}
-              </span>
+              <span className="font-medium text-[#FAFAFA]">{currentNav?.title ?? "Overview"}</span>
             </div>
           </div>
 

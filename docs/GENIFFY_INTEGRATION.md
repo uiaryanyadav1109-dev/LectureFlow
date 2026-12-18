@@ -9,6 +9,7 @@ Geniffy is a **core architectural pillar**, not an optional chatbot add-on. Ever
 ## 2. Verified SDK Details & Constraints
 
 Based on official Geniffy documentation (`npm install geniffy`):
+
 - **Package:** `geniffy` (TypeScript/JavaScript SDK).
 - **Authentication:** `new Geniffy()` reads `process.env.GENIFFY_API_KEY` on the server. **Never expose `GENIFFY_API_KEY` in client components or `NEXT_PUBLIC_*` env vars.**
 - **Space Isolation:** `const space = client.space(\`lectureflow_user_\${userId}\`)` isolates each learner's memory space.
@@ -48,7 +49,11 @@ export interface RememberMetadata {
 
 // Internal LectureFlow service interface:
 export function spaceFor(userId: string);
-export async function remember(userId: string, content: string, metadata: RememberMetadata): Promise<{ sourceId: string }>;
+export async function remember(
+  userId: string,
+  content: string,
+  metadata: RememberMetadata
+): Promise<{ sourceId: string }>;
 export async function recall(userId: string, query: string): Promise<MemorySearchResult[]>;
 export async function getBriefing(userId: string, cue: string): Promise<string>;
 export async function forget(userId: string, sourceId: string): Promise<void>;
@@ -59,18 +64,19 @@ export async function forgetAll(userId: string): Promise<void>;
 
 ## 4. Memory Categories & Write Rules
 
-| Category | When Written | Example Content |
-| :--- | :--- | :--- |
-| `learning_preference` | User updates Settings | *"Learner prefers intuitive analogies before formal mathematical proofs."* |
-| `learning_goal` | User sets/updates Goals | *"Learner goal: Master Transformer attention mechanisms for CS224N."* |
-| `verified_strength` | Quiz mastery ≥ 80% on topic | *"Verified strength: Scored 90% on Eigenvalues in 'Linear Algebra Lec 4'."* |
-| `verified_weakness` | Quiz mastery < 60% on topic | *"Verified weakness: Scored 40% on Dynamic Programming Memoization."* |
-| `quiz_outcome` | Every completed quiz attempt | *"Quiz completed on 'Intro to React Hooks': 75% overall; missed useEffect cleanup."* |
-| `revision_history` | User completes a `revision_tasks` item | *"Completed revision task on Backpropagation Chain Rule on 2026-12-18."* |
-| `study_preference` | User sets session length/difficulty | *"Prefers 30-minute study sessions at intermediate difficulty."* |
+| Category              | When Written                           | Example Content                                                                      |
+| :-------------------- | :------------------------------------- | :----------------------------------------------------------------------------------- |
+| `learning_preference` | User updates Settings                  | _"Learner prefers intuitive analogies before formal mathematical proofs."_           |
+| `learning_goal`       | User sets/updates Goals                | _"Learner goal: Master Transformer attention mechanisms for CS224N."_                |
+| `verified_strength`   | Quiz mastery ≥ 80% on topic            | _"Verified strength: Scored 90% on Eigenvalues in 'Linear Algebra Lec 4'."_          |
+| `verified_weakness`   | Quiz mastery < 60% on topic            | _"Verified weakness: Scored 40% on Dynamic Programming Memoization."_                |
+| `quiz_outcome`        | Every completed quiz attempt           | _"Quiz completed on 'Intro to React Hooks': 75% overall; missed useEffect cleanup."_ |
+| `revision_history`    | User completes a `revision_tasks` item | _"Completed revision task on Backpropagation Chain Rule on 2026-12-18."_             |
+| `study_preference`    | User sets session length/difficulty    | _"Prefers 30-minute study sessions at intermediate difficulty."_                     |
 
 ### Strict Guardrails
-1. **Verified Outcomes & Explicit Statements Only:** Never write speculative AI inferences (e.g., *"User seems confused about X"* from a single chat message) as permanent memory.
+
+1. **Verified Outcomes & Explicit Statements Only:** Never write speculative AI inferences (e.g., _"User seems confused about X"_ from a single chat message) as permanent memory.
 2. **No Sensitive PII:** Do not send passwords, email addresses, payment info, or full raw lecture transcripts into Geniffy—only concise, structured learner facts.
 3. **Graceful Degradation:** If Geniffy is temporarily unreachable, LectureFlow logs a warning, sets `quiz_attempts.geniffy_synced = false`, and continues serving the core study UI using PostgreSQL data.
 

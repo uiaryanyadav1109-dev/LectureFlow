@@ -5,6 +5,7 @@ Designed for a **student buildathon** with a tight timeline: every phase produce
 ---
 
 ## Phase 2: Project Foundation & Database (Day 1 Morning)
+
 - **Objective:** Scaffold Next.js App Router + TypeScript + Tailwind + Supabase Auth & PostgreSQL schema.
 - **Files & Modules:** `package.json`, `src/lib/supabase/{client,server,middleware}.ts`, `src/middleware.ts`, `supabase/migrations/001_initial_schema.sql`, `/login`, `/signup`.
 - **Dependencies:** Supabase project credentials.
@@ -15,6 +16,7 @@ Designed for a **student buildathon** with a tight timeline: every phase produce
 ---
 
 ## Phase 3: Lecture Import & Transcript Pipeline (Day 1 Afternoon)
+
 - **Objective:** Support YouTube URL metadata lookup + `.txt`/`.srt`/`.vtt` upload + pasted notes.
 - **Files & Modules:** `src/lib/transcripts/{srt,vtt,txt,normalize}.ts`, `src/lib/youtube/metadata.ts`, `/api/lectures/*`, `/lectures/new`.
 - **Dependencies:** Phase 2; optional `YOUTUBE_API_KEY` (oEmbed fallback works without it).
@@ -25,6 +27,7 @@ Designed for a **student buildathon** with a tight timeline: every phase produce
 ---
 
 ## Phase 4: AI Learning Engine (Day 1 Evening)
+
 - **Objective:** Generate structured notes, summaries, flashcards, and quizzes via OpenAI Structured Outputs.
 - **Files & Modules:** `src/lib/ai/{client,schemas,generate-notes,generate-flashcards,generate-quiz,chunker}.ts`, `/api/lectures/[id]/generate`, Lecture Workspace tabs (Notes, Flashcards, Quiz).
 - **Dependencies:** Phase 3, `OPENAI_API_KEY`.
@@ -35,6 +38,7 @@ Designed for a **student buildathon** with a tight timeline: every phase produce
 ---
 
 ## Phase 5: Geniffy Persistent Memory & Personalization (Day 2 Morning)
+
 - **Objective:** Integrate Geniffy SDK as a core cross-session memory layer across preferences, quiz outcomes, AI Tutor, and Revision Planner.
 - **Files & Modules:** `src/lib/geniffy/memory-service.ts`, `/api/quizzes/[quizId]/attempts`, `/api/lectures/[id]/tutor`, `/api/revision`, `/api/memory/*`, `/memory`, `/settings`.
 - **Dependencies:** Phase 4, `GENIFFY_API_KEY`.
@@ -48,6 +52,7 @@ Designed for a **student buildathon** with a tight timeline: every phase produce
 ---
 
 ## Phase 6: Dashboard, Polish & Buildathon Demo Readiness (Day 2 Afternoon)
+
 - **Objective:** Complete Dashboard KPIs, Analytics view, error states, rate limiting, and E2E verification.
 - **Files & Modules:** `/dashboard`, `/revision`, `/analytics`, rate-limiter utility, Playwright E2E suite.
 - **Dependencies:** Phases 2–5.

@@ -3,6 +3,7 @@
 ## 1. Official YouTube Data API v3 Capabilities & Limitations
 
 Verified against official Google YouTube Data API v3 documentation:
+
 1. **Public Video Metadata (`videos.list`):**
    - Endpoint: `GET https://www.googleapis.com/youtube/v3/videos?part=snippet,contentDetails&id={videoId}`
    - Auth: Server-side `YOUTUBE_API_KEY` (1 quota unit per call; default project quota = 10,000 units/day).
@@ -16,9 +17,11 @@ Verified against official Google YouTube Data API v3 documentation:
    - **Arbitrary third-party public video captions CANNOT be downloaded via the official YouTube Data API.**
 
 ### Architectural Decision
+
 LectureFlow **does not** use unofficial scraping tools or claim to auto-download third-party YouTube captions. Instead:
+
 - **Primary Path:** User-uploaded `.txt`, `.srt`, `.vtt` transcript files or pasted lecture notes alongside the YouTube URL (which provides metadata & video link).
-- **Authorized Path (Optional):** For educators/creators importing their *own* YouTube lectures, an authenticated Google OAuth flow with `youtube.force-ssl` can call `captions.download?tfmt=vtt`.
+- **Authorized Path (Optional):** For educators/creators importing their _own_ YouTube lectures, an authenticated Google OAuth flow with `youtube.force-ssl` can call `captions.download?tfmt=vtt`.
 - **Graceful Fallback UX:** When a user pastes a YouTube URL, LectureFlow fetches video metadata immediately, clearly explains YouTube's owner-only caption rule, and presents a 1-click dropzone for `.srt`/`.vtt`/`.txt` or pasted notes.
 
 ---
@@ -38,17 +41,20 @@ export interface NormalizedSegment {
 ```
 
 ### 2.1 `.srt` (SubRip) Parser
+
 - Strips BOM, normalizes `\r\n` to `\n`.
 - Parses `HH:MM:SS,mmm --> HH:MM:SS,mmm` timestamps into integer seconds.
 - Strips HTML formatting tags (`<i>`, `<b>`, `<font>`) safely.
 - Detects optional `Speaker Name: text` prefixes.
 
 ### 2.2 `.vtt` (WebVTT) Parser
+
 - Validates `WEBVTT` header; skips `NOTE`, `STYLE`, and `REGION` blocks.
 - Parses `HH:MM:SS.mmm` or `MM:SS.mmm` cue timings.
 - Extracts `<v Speaker Name>` voice tags into `speaker` field and strips remaining cue tags (`<c>`, `<b>`).
 
 ### 2.3 `.txt` & Pasted Notes Parser
+
 - Detects optional inline timestamps at line starts (`[04:12]`, `(04:12)`, `04:12 -`).
 - Groups untimestamped prose into logical segments (~400–600 characters on paragraph/sentence boundaries) so full-text search and AI chunking work uniformly.
 

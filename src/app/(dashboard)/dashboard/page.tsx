@@ -35,9 +35,7 @@ export default function DashboardPage() {
         <Card>
           <CardHeader className="pb-3">
             <div className="flex items-center justify-between">
-              <CardTitle className="text-sm font-medium text-[#A1A1AA]">
-                Import Lecture
-              </CardTitle>
+              <CardTitle className="text-sm font-medium text-[#A1A1AA]">Import Lecture</CardTitle>
               <BookOpen className="h-4 w-4 text-[#A3E635]" />
             </div>
           </CardHeader>
@@ -54,9 +52,7 @@ export default function DashboardPage() {
         <Card>
           <CardHeader className="pb-3">
             <div className="flex items-center justify-between">
-              <CardTitle className="text-sm font-medium text-[#A1A1AA]">
-                Flashcards
-              </CardTitle>
+              <CardTitle className="text-sm font-medium text-[#A1A1AA]">Flashcards</CardTitle>
               <Layers className="h-4 w-4 text-[#A3E635]" />
             </div>
           </CardHeader>
@@ -73,9 +69,7 @@ export default function DashboardPage() {
         <Card>
           <CardHeader className="pb-3">
             <div className="flex items-center justify-between">
-              <CardTitle className="text-sm font-medium text-[#A1A1AA]">
-                Quizzes
-              </CardTitle>
+              <CardTitle className="text-sm font-medium text-[#A1A1AA]">Quizzes</CardTitle>
               <CheckSquare className="h-4 w-4 text-[#A3E635]" />
             </div>
           </CardHeader>
@@ -121,7 +115,9 @@ export default function DashboardPage() {
             <div className="flex items-center justify-between">
               <div>
                 <CardTitle>Learning Progress</CardTitle>
-                <CardDescription>Topic mastery derived from verified quiz attempts.</CardDescription>
+                <CardDescription>
+                  Topic mastery derived from verified quiz attempts.
+                </CardDescription>
               </div>
               <Badge variant="outline">Awaiting Data</Badge>
             </div>

@@ -1,18 +1,10 @@
 export type ExplanationStyle =
-  | "intuitive_analogies"
-  | "concise_bullet"
-  | "step_by_step"
-  | "rigorous_formal";
+  "intuitive_analogies" | "concise_bullet" | "step_by_step" | "rigorous_formal";
 
 export type DifficultyLevel = "beginner" | "intermediate" | "advanced";
 
 export type LectureStatus =
-  | "draft"
-  | "processing"
-  | "ready"
-  | "generating"
-  | "completed"
-  | "failed";
+  "draft" | "processing" | "ready" | "generating" | "completed" | "failed";
 
 export type LectureSourceKind = "youtube" | "transcript_file" | "pasted_notes";
 

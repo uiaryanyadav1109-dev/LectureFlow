@@ -32,6 +32,7 @@ LectureFlow is an AI-powered learning platform that transforms educational YouTu
 ## Installation & Environment Setup
 
 1. Install dependencies:
+
    ```bash
    npm install
    ```
@@ -52,18 +53,18 @@ LectureFlow is an AI-powered learning platform that transforms educational YouTu
 
 ## Development Commands
 
-| Command | Description |
-| :--- | :--- |
-| `npm run dev` | Start local development server |
-| `npm run build` | Build production bundle |
-| `npm run start` | Start production server |
-| `npm run typecheck` | Run TypeScript type checking (`tsc --noEmit`) |
-| `npm run lint` | Run ESLint |
-| `npm run format` | Format codebase with Prettier |
-| `npm run format:check` | Verify Prettier formatting |
-| `npm run test` | Run Vitest unit tests |
-| `npm run test:watch` | Run Vitest in watch mode |
-| `npm run test:e2e` | Run Playwright E2E tests |
+| Command                | Description                                   |
+| :--------------------- | :-------------------------------------------- |
+| `npm run dev`          | Start local development server                |
+| `npm run build`        | Build production bundle                       |
+| `npm run start`        | Start production server                       |
+| `npm run typecheck`    | Run TypeScript type checking (`tsc --noEmit`) |
+| `npm run lint`         | Run ESLint                                    |
+| `npm run format`       | Format codebase with Prettier                 |
+| `npm run format:check` | Verify Prettier formatting                    |
+| `npm run test`         | Run Vitest unit tests                         |
+| `npm run test:watch`   | Run Vitest in watch mode                      |
+| `npm run test:e2e`     | Run Playwright E2E tests                      |
 
 ---
 

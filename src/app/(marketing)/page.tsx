@@ -86,12 +86,11 @@ export default function LandingPage() {
           Geniffy Persistent Learner Memory
         </Badge>
         <h1 className="text-4xl font-bold tracking-tight text-[#FAFAFA] sm:text-6xl">
-          Turn every lecture into{" "}
-          <span className="text-[#A3E635]">lasting knowledge.</span>
+          Turn every lecture into <span className="text-[#A3E635]">lasting knowledge.</span>
         </h1>
         <p className="mt-6 text-base leading-relaxed text-[#A1A1AA] sm:text-lg">
-          Transform educational lectures into smart notes, interactive flashcards,
-          quizzes and personalized revision experiences.
+          Transform educational lectures into smart notes, interactive flashcards, quizzes and
+          personalized revision experiences.
         </p>
         <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
           <Button size="lg" asChild>
@@ -113,9 +112,9 @@ export default function LandingPage() {
             Built for active retention, not passive watching
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-[#A1A1AA] sm:text-base">
-            Most study tools treat every session as a blank slate. LectureFlow connects
-            your lecture transcripts, structured notes, and quiz outcomes into one
-            continuous learning loop—so every study session builds on the last.
+            Most study tools treat every session as a blank slate. LectureFlow connects your lecture
+            transcripts, structured notes, and quiz outcomes into one continuous learning loop—so
+            every study session builds on the last.
           </p>
         </div>
       </section>
@@ -175,9 +174,7 @@ export default function LandingPage() {
                   <CardTitle>{cap.title}</CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <p className="text-sm leading-relaxed text-[#A1A1AA]">
-                    {cap.description}
-                  </p>
+                  <p className="text-sm leading-relaxed text-[#A1A1AA]">{cap.description}</p>
                 </CardContent>
               </Card>
             );
@@ -199,10 +196,9 @@ export default function LandingPage() {
               An AI study partner that remembers how you learn
             </h2>
             <p className="mt-4 text-sm leading-relaxed text-[#A1A1AA] sm:text-base">
-              LectureFlow maintains an isolated Geniffy memory space per learner. It
-              records your explicit goals, preferred explanation style, and verified
-              quiz outcomes—never unverified guesses—so future tutoring and revision
-              plans adapt automatically.
+              LectureFlow maintains an isolated Geniffy memory space per learner. It records your
+              explicit goals, preferred explanation style, and verified quiz outcomes—never
+              unverified guesses—so future tutoring and revision plans adapt automatically.
             </p>
           </div>
           <div className="space-y-3 rounded-xl border border-[#27272A] bg-[#09090B] p-5 font-mono text-xs text-[#A1A1AA]">

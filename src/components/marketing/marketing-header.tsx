@@ -14,9 +14,7 @@ export function MarketingHeader() {
           <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#A3E635] text-[#09090B]">
             <Sparkles className="h-4 w-4" />
           </span>
-          <span className="text-base font-semibold tracking-tight text-[#FAFAFA]">
-            LectureFlow
-          </span>
+          <span className="text-base font-semibold tracking-tight text-[#FAFAFA]">LectureFlow</span>
         </Link>
 
         <nav className="hidden items-center gap-6 md:flex">

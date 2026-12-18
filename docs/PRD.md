@@ -1,6 +1,6 @@
 # LectureFlow — Product Requirements Document (PRD)
 
-**Tagline:** *Turn lectures into lasting knowledge.*  
+**Tagline:** _Turn lectures into lasting knowledge._  
 **Version:** 1.0 (Phase 1 Planning)  
 **Target:** Student Buildathon MVP + Post-Buildathon Roadmap
 
@@ -16,7 +16,7 @@ Unlike stateless "paste a link, get a summary" AI wrappers, LectureFlow's core d
 
 ## 2. Problem Statement
 
-Students and self-learners consume hours of video lectures on YouTube and university portals, yet retention remains low. Passive watching creates an *illusion of competence*: learners feel they understand a topic while watching, only to forget key definitions, formulas, and conceptual links days later.
+Students and self-learners consume hours of video lectures on YouTube and university portals, yet retention remains low. Passive watching creates an _illusion of competence_: learners feel they understand a topic while watching, only to forget key definitions, formulas, and conceptual links days later.
 
 Existing AI study tools treat every session as a blank slate. They generate generic one-size-fits-all summaries and flashcards without knowing what the student already mastered last week, which concepts they repeatedly miss on quizzes, or how they prefer explanations to be structured.
 
@@ -32,13 +32,13 @@ Existing AI study tools treat every session as a blank slate. They generate gene
 
 ## 4. Existing Problems with Traditional Online Learning
 
-| Problem | Impact on Learners |
-| :--- | :--- |
-| **Passive Video Consumption** | Watching 60–90 minute lectures without active recall leads to rapid forgetting. |
-| **Fragmented Study Artifacts** | Notes live in one app, flashcards in another, timestamps in video descriptions, and quizzes nowhere. |
-| **Stateless AI Tools** | ChatGPT/AI wrappers forget the learner's weak topics, goals, and preferred explanation style between sessions. |
-| **No Grounding or Provenance** | Generic AI answers hallucinate outside the lecture scope or fail to point back to exact lecture moments. |
-| **Inefficient Revision** | Students re-watch entire videos instead of targeting specific weak concepts. |
+| Problem                        | Impact on Learners                                                                                             |
+| :----------------------------- | :------------------------------------------------------------------------------------------------------------- |
+| **Passive Video Consumption**  | Watching 60–90 minute lectures without active recall leads to rapid forgetting.                                |
+| **Fragmented Study Artifacts** | Notes live in one app, flashcards in another, timestamps in video descriptions, and quizzes nowhere.           |
+| **Stateless AI Tools**         | ChatGPT/AI wrappers forget the learner's weak topics, goals, and preferred explanation style between sessions. |
+| **No Grounding or Provenance** | Generic AI answers hallucinate outside the lecture scope or fail to point back to exact lecture moments.       |
+| **Inefficient Revision**       | Students re-watch entire videos instead of targeting specific weak concepts.                                   |
 
 ---
 
@@ -64,7 +64,7 @@ LectureFlow unifies ingestion, structured AI generation, active recall, and pers
 
 ## 7. Core Differentiators
 
-1. **Geniffy Persistent Learner Memory:** Every authenticated user has a dedicated Geniffy memory space that stores *verified* learning outcomes and explicit preferences—not AI guesses.
+1. **Geniffy Persistent Learner Memory:** Every authenticated user has a dedicated Geniffy memory space that stores _verified_ learning outcomes and explicit preferences—not AI guesses.
 2. **Strict Source Grounding:** Notes, quizzes, and tutor answers reference actual transcript segments and timestamps, reducing hallucination.
 3. **Honest YouTube Integration:** Respects YouTube Data API v3's owner-only `captions.download` restriction by pairing metadata lookup with first-class `.txt`/`.srt`/`.vtt` upload and pasted-notes workflows.
 4. **Memory Sovereignty:** Learners can inspect what LectureFlow remembers about them, delete individual memories, or wipe their entire memory space in one action.
@@ -74,11 +74,13 @@ LectureFlow unifies ingestion, structured AI generation, active recall, and pers
 ## 8. User Personas
 
 ### Persona 1: Aarav — Undergraduate CS Student
+
 - **Context:** Watches 3–4 MIT/Stanford/YouTube CS lectures per week alongside university classes.
 - **Pain:** Takes messy notes, forgets graph algorithm edge cases before midterms, and wastes time re-watching 1-hour videos.
 - **Goal:** Upload lecture transcripts, get structured topic notes + flashcards, take quick quizzes, and have LectureFlow remind him which topics he failed last week.
 
 ### Persona 2: Maya — Self-Taught Data/ML Learner
+
 - **Context:** Studies linear algebra and deep learning via YouTube series after work, 45 minutes a day.
 - **Pain:** Prefers intuitive visual analogies before formal math; generic AI tools keep giving dense proofs.
 - **Goal:** Set her learning preference once ("intuitive analogies first, then math"), have the AI Tutor remember it across every lecture, and track weak topics over time.
@@ -90,7 +92,7 @@ LectureFlow unifies ingestion, structured AI generation, active recall, and pers
 1. **Onboarding & Preference Setup:** Sign up via Supabase Auth → set initial learning goals and explanation preferences → saved to PostgreSQL (`learner_preferences`) and Geniffy memory space.
 2. **Lecture Import & Generation:** Paste YouTube URL (fetches metadata) + upload `.srt`/`.vtt`/`.txt` transcript (or paste notes) → system normalizes segments → generates summary, topic notes, flashcards, and quiz.
 3. **Active Study & Quiz Loop:** Review topic notes → practice flashcards → complete quiz → system scores attempt, updates `learning_progress`, schedules `revision_tasks`, and writes verified quiz outcome + weak/strong topics to Geniffy.
-4. **Cross-Session Personalized Tutoring:** Open a *new* lecture days later → ask AI Tutor a question → backend calls Geniffy `briefing`/`context` first → Tutor adapts explanation style to learner's preferences and connects to past weak topics.
+4. **Cross-Session Personalized Tutoring:** Open a _new_ lecture days later → ask AI Tutor a question → backend calls Geniffy `briefing`/`context` first → Tutor adapts explanation style to learner's preferences and connects to past weak topics.
 5. **Memory Inspection & Control:** Visit Memory Dashboard → view stored preferences, goals, and verified outcomes → delete a specific memory or trigger "Forget Me" to purge the Geniffy space.
 
 ---
@@ -119,6 +121,7 @@ LectureFlow unifies ingestion, structured AI generation, active recall, and pers
 ## 12. MVP Scope (Buildathon Target)
 
 **In Scope for MVP:**
+
 - Supabase Auth (email/password + Google OAuth optional).
 - Lecture import via YouTube URL metadata + `.txt`/`.srt`/`.vtt` upload + pasted notes.
 - AI generation: Summary (detailed + short), structured topic notes + definitions, flashcards, and MCQ/conceptual quiz.
@@ -128,6 +131,7 @@ LectureFlow unifies ingestion, structured AI generation, active recall, and pers
 - Core Dashboard + Lecture Workspace UI.
 
 **Out of Scope for MVP (Deferred):**
+
 - Arbitrary third-party YouTube caption scraping (explicitly avoided to stay compliant).
 - Real-time collaborative study rooms.
 - Native mobile apps (iOS/Android).
