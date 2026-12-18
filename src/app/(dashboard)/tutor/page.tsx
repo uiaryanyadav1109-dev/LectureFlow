@@ -1,8 +1,12 @@
 import { TutorChat, type ConversationSummary } from "@/components/tutor/TutorChat";
+import type { TutorMessageItem } from "@/components/tutor/ChatMessage";
 import { PageHeader } from "@/components/ui/page-header";
 import { requireUser } from "@/lib/auth/session";
 import { listUserLectures } from "@/services/lectures/lecture.service";
-import { listConversations } from "@/services/tutor/tutor.service";
+import {
+  getConversationWithMessages,
+  listConversations,
+} from "@/services/tutor/tutor.service";
 
 export default async function TutorPage({
   searchParams,
@@ -17,6 +21,11 @@ export default async function TutorPage({
     listUserLectures(user.id),
   ]);
 
+  const firstConvId = conversations[0]?.id as string | undefined;
+  const initialDetail = firstConvId
+    ? await getConversationWithMessages(user.id, firstConvId)
+    : null;
+
   return (
     <div className="mx-auto max-w-6xl space-y-4">
       <PageHeader
@@ -26,6 +35,7 @@ export default async function TutorPage({
       />
       <TutorChat
         initialConversations={conversations as ConversationSummary[]}
+        initialMessages={(initialDetail?.messages ?? []) as TutorMessageItem[]}
         lectures={lectures.map((l) => ({ id: l.id, title: l.title }))}
         initialLectureId={lectureId ?? null}
       />

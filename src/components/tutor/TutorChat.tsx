@@ -24,10 +24,12 @@ export interface ConversationSummary {
 
 export function TutorChat({
   initialConversations,
+  initialMessages,
   lectures,
   initialLectureId,
 }: {
   initialConversations: ConversationSummary[];
+  initialMessages: TutorMessageItem[];
   lectures: Array<{ id: string; title: string }>;
   initialLectureId?: string | null;
 }) {
@@ -37,7 +39,7 @@ export function TutorChat({
   const [activeId, setActiveId] = React.useState<string | null>(
     initialConversations[0]?.id ?? null
   );
-  const [messages, setMessages] = React.useState<TutorMessageItem[]>([]);
+  const [messages, setMessages] = React.useState<TutorMessageItem[]>(initialMessages);
   const [input, setInput] = React.useState("");
   const [streaming, setStreaming] = React.useState(false);
   const [suggestions, setSuggestions] = React.useState<string[]>([
@@ -68,11 +70,10 @@ export function TutorChat({
     }
   }, []);
 
-  React.useEffect(() => {
-    if (activeId) {
-      void loadConversationMessages(activeId);
-    }
-  }, [activeId, loadConversationMessages]);
+  async function handleSelectConversation(convId: string) {
+    setActiveId(convId);
+    await loadConversationMessages(convId);
+  }
 
   async function createNewConversation(lectureIdOverride?: string | null) {
     const targetLectureId = lectureIdOverride !== undefined ? lectureIdOverride : selectedLectureId;
@@ -267,7 +268,7 @@ export function TutorChat({
             >
               <button
                 type="button"
-                onClick={() => setActiveId(c.id)}
+                onClick={() => void handleSelectConversation(c.id)}
                 className="min-w-0 flex-1 truncate text-left font-medium"
               >
                 {c.title}
