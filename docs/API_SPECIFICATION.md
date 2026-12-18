@@ -199,3 +199,18 @@ All endpoints live under `/api/*` in Next.js App Router. Every protected route r
 - **Request Body:** `{ confirm: "FORGET_ALL" }`.
 - **Behavior:** Calls `client.forgetSpace(spaceId)` to erase the user's Geniffy space and clears `learning_goals` in `learner_preferences`.
 - **Response (`200`):** `{ data: { purged: true } }`.
+
+
+---
+
+## Phase 9: Revision Planner & Learning Analytics Endpoints
+
+All Phase 9 endpoints require an authenticated Supabase session (`401 UNAUTHORIZED` otherwise) and enforce user ownership.
+
+- **`GET /api/revision`:** Returns `{ goals, todayIso, todayTasks, overdueTasks, upcomingTasks, allTasks, remainingTodayMinutes }`.
+- **`GET /api/revision/goals` & `POST /api/revision/goals`:** Lists or creates/updates a `study_goals` record (validated with `studyGoalSchema`, writes confirmed goal to Geniffy).
+- **`POST /api/revision/generate`:** Runs deterministic prioritization & scheduling (`generateScheduleSchema`) using quiz, flashcard, exam, and Geniffy context.
+- **`PATCH /api/revision/[taskId]`:** Updates task `status` (`pending | completed | skipped | dismissed`), `scheduledDate`, `recommendedMinutes`, `priority`, or `sortOrder` (records completed task in Geniffy).
+- **`GET /api/study-sessions` & `POST /api/study-sessions`:** Fetches active session or starts a new session (`409 ACTIVE_SESSION_EXISTS` if one is already active).
+- **`POST /api/study-sessions/[id]/end`:** Ends an active session and computes server-validated `duration_seconds`.
+- **`GET /api/analytics?range=7d|30d|90d|all&tz=<IANA>`:** Returns real activity overview metrics, Recharts trend series, timezone-aware streaks, and conservative topic performance evaluation.

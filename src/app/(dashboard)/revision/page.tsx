@@ -1,14 +1,10 @@
-import { CalendarClock } from "lucide-react";
-import { SectionPlaceholder } from "@/components/shared/section-placeholder";
+import { RevisionPlannerClient } from "@/components/revision/RevisionPlannerClient";
+import { requireUser } from "@/lib/auth/session";
+import { getRevisionPlanView } from "@/services/revision/revision.service";
 
-export default function RevisionPage() {
-  return (
-    <SectionPlaceholder
-      title="Revision Planner"
-      description="Prioritized revision tasks based on weak topics and verified quiz outcomes."
-      emptyTitle="No revision plan yet"
-      emptyDescription="Personalized revision recommendations will appear here once quiz tracking is active."
-      icon={CalendarClock}
-    />
-  );
+export default async function RevisionPlannerPage() {
+  const user = await requireUser("/revision");
+  const initialPlan = await getRevisionPlanView(user.id);
+
+  return <RevisionPlannerClient initialPlan={initialPlan} />;
 }

@@ -340,3 +340,12 @@ RLS is enabled on **every** table (`ALTER TABLE <table> ENABLE ROW LEVEL SECURIT
 - **Cascade Deletion:** Deleting a lecture cascades automatically to `lecture_sources`, `transcript_segments`, `learning_notes`, `flashcard_decks`, `flashcards`, `quizzes`, `quiz_questions`, and `quiz_attempts`.
 - **Account Deletion:** Deleting a user from `auth.users` cascades to all 13 PostgreSQL tables, and the `/api/account` delete handler invokes `forgetAll(userId)` on Geniffy before removing the auth user.
 - **No Redundant Blobs:** Raw uploaded `.srt`/`.vtt`/`.txt` files are parsed in memory and stored once as normalized `transcript_segments`—we do not store duplicate copies of the raw file text in `lecture_sources` or S3.
+
+
+---
+
+## 6. Phase 9 Extensions (`007_revision_and_analytics.sql`)
+
+- **`study_goals`:** Stores learner-configured `subject_name`, `topics` (JSONB array with `importance`), `exam_date`, `target_completion_date`, `daily_study_minutes`, `preferred_days`, `session_minutes`, `break_minutes`, `preferred_methods`, and `timezone`. RLS scoped to `auth.uid() = user_id`.
+- **`revision_tasks` (extended):** Adds `goal_id`, `subject_name`, `topic_name`, `start_time`, `completed_at`, `sort_order`, and `skipped` status while preserving `auth.uid() = user_id` RLS.
+- **`study_sessions`:** Tracks explicit start/end study sessions (`started_at`, `ended_at`, `duration_seconds`, `session_type`, `status`, `notes`) with partial unique index `idx_study_sessions_active_unique` (`user_id WHERE status = 'active'`) preventing duplicate active sessions. RLS scoped to `auth.uid() = user_id`.

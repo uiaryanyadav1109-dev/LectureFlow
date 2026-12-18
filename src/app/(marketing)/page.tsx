@@ -1,11 +1,15 @@
 import Link from "next/link";
 import {
   ArrowRight,
+  BarChart3,
   BookOpen,
   Brain,
   CalendarClock,
+  CheckCircle2,
   CheckSquare,
+  ChevronDown,
   Layers,
+  Lock,
   MessageSquare,
   ShieldCheck,
   Upload,
@@ -19,7 +23,7 @@ const WORKFLOW_STEPS = [
     step: "01",
     title: "Import a lecture",
     description:
-      "Add a YouTube lecture URL for metadata, upload .txt, .srt, or .vtt transcripts, or paste your own lecture notes.",
+      "Paste a YouTube lecture URL for metadata, upload .txt, .srt, or .vtt transcripts, or paste your own lecture notes.",
     icon: Upload,
   },
   {
@@ -33,7 +37,7 @@ const WORKFLOW_STEPS = [
     step: "03",
     title: "Build cross-session memory",
     description:
-      "Verified quiz outcomes, weak topics, and study preferences persist in your isolated Geniffy space to guide future revision.",
+      "Verified quiz outcomes, weak topics, and study preferences persist in your isolated Geniffy space to guide future tutoring and revision.",
     icon: Brain,
   },
 ];
@@ -42,44 +46,63 @@ const CAPABILITIES = [
   {
     title: "Topic-Wise Notes & Summaries",
     description:
-      "Detailed overviews paired with concise revision sheets, key definitions, and lecture examples.",
+      "Short revision sheets, detailed summaries, key definitions, and editable personal notes with clear source boundaries.",
     icon: BookOpen,
   },
   {
-    title: "Interactive Flashcards",
+    title: "Flashcards & Spaced Repetition",
     description:
-      "Active-recall card decks tagged by topic and difficulty to reinforce core concepts.",
+      "Active-recall card decks tagged by topic and difficulty with Again, Hard, Good, and Easy scheduling.",
     icon: Layers,
   },
   {
     title: "MCQ & Conceptual Quizzes",
     description:
-      "Test understanding with detailed explanations and automatic weak-topic detection.",
+      "Server-evaluated assessments with explanations, topic breakdowns, and verified weak-topic detection.",
     icon: CheckSquare,
   },
   {
-    title: "Grounded AI Tutor",
+    title: "Source-Grounded AI Tutor",
     description:
-      "Ask questions answered from lecture segments with timestamp references and clear context boundaries.",
+      "Ask follow-up questions answered from your lecture segments and notes, complete with timestamp references.",
     icon: MessageSquare,
   },
   {
-    title: "Adaptive Revision Planner",
+    title: "Deterministic Revision Planner",
     description:
-      "Prioritized review tasks driven by verified quiz performance rather than guesswork.",
+      "Daily and weekly schedules that respect your study capacity, preferred days, and upcoming exam deadlines.",
     icon: CalendarClock,
   },
   {
-    title: "Transparent Memory Controls",
+    title: "Verified Learning Analytics",
     description:
-      "Inspect stored learning preferences and verified outcomes, or forget any item on demand.",
-    icon: ShieldCheck,
+      "Track real study sessions, quiz trends, flashcard recall, and timezone-aware study streaks without fabricated metrics.",
+    icon: BarChart3,
+  },
+];
+
+const FAQS = [
+  {
+    q: "What happens if a YouTube video does not allow automatic caption download?",
+    a: "YouTube restricts programmatic caption downloads on many public videos. When captions are unavailable, LectureFlow preserves your video metadata and lets you upload a .txt, .srt, or .vtt transcript or paste lecture notes directly.",
+  },
+  {
+    q: "How does Geniffy persistent memory stay private?",
+    a: "Every authenticated learner gets an isolated Geniffy memory space accessed strictly from the server. You can inspect every stored preference, goal, and verified outcome on the My Memory page and delete individual items or wipe everything at any time.",
+  },
+  {
+    q: "Does LectureFlow store unverified AI guesses about me?",
+    a: "No. Only explicit learner preferences, confirmed study goals, completed revision tasks, and verified quiz outcomes are written to persistent memory.",
+  },
+  {
+    q: "How is my study data protected in the database?",
+    a: "PostgreSQL Row Level Security (RLS) is enabled on every user-owned table in Supabase, ensuring your lectures, notes, flashcards, quiz attempts, and analytics are strictly isolated to your account.",
   },
 ];
 
 export default function LandingPage() {
   return (
-    <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
+    <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
       {/* Hero */}
       <section className="mx-auto max-w-3xl text-center">
         <Badge variant="accent" className="mb-6 px-3 py-1">
@@ -89,10 +112,10 @@ export default function LandingPage() {
           Turn every lecture into <span className="text-[#A3E635]">lasting knowledge.</span>
         </h1>
         <p className="mt-6 text-base leading-relaxed text-[#A1A1AA] sm:text-lg">
-          Transform educational lectures into smart notes, interactive flashcards, quizzes and
-          personalized revision experiences.
+          Transform educational lectures into structured notes, interactive flashcards, quizzes,
+          grounded AI tutoring, and personalized revision plans.
         </p>
-        <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
+        <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
           <Button size="lg" asChild>
             <Link href="/dashboard">
               Start learning
@@ -105,17 +128,60 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* Product Introduction */}
-      <section className="mt-20 rounded-2xl border border-[#27272A] bg-[#111114] p-8 sm:p-10">
-        <div className="mx-auto max-w-3xl text-center">
-          <h2 className="text-2xl font-semibold tracking-tight text-[#FAFAFA]">
-            Built for active retention, not passive watching
-          </h2>
-          <p className="mt-3 text-sm leading-relaxed text-[#A1A1AA] sm:text-base">
-            Most study tools treat every session as a blank slate. LectureFlow connects your lecture
-            transcripts, structured notes, and quiz outcomes into one continuous learning loop—so
-            every study session builds on the last.
-          </p>
+      {/* Workspace Preview */}
+      <section aria-label="Workspace Preview" className="mt-16">
+        <div className="overflow-hidden rounded-2xl border border-[#27272A] bg-[#111114] shadow-2xl">
+          <div className="flex items-center justify-between border-b border-[#27272A] bg-[#18181B]/60 px-4 py-3">
+            <div className="flex items-center gap-2">
+              <span className="h-2.5 w-2.5 rounded-full bg-[#27272A]" />
+              <span className="h-2.5 w-2.5 rounded-full bg-[#27272A]" />
+              <span className="h-2.5 w-2.5 rounded-full bg-[#27272A]" />
+              <span className="ml-2 font-mono text-xs text-[#A1A1AA]">
+                lectureflow.app / workspace
+              </span>
+            </div>
+            <Badge variant="outline" className="text-[11px]">
+              End-to-End Study Loop
+            </Badge>
+          </div>
+          <div className="grid gap-4 p-6 md:grid-cols-4">
+            <div className="rounded-xl border border-[#27272A] bg-[#09090B] p-4">
+              <p className="font-mono text-[11px] uppercase tracking-wider text-[#A3E635]">
+                1. Source Input
+              </p>
+              <p className="mt-2 text-sm font-semibold text-[#FAFAFA]">YouTube / Transcript</p>
+              <p className="mt-1 text-xs leading-relaxed text-[#A1A1AA]">
+                Normalized segments with preserved timestamps from .srt, .vtt, .txt, or notes.
+              </p>
+            </div>
+            <div className="rounded-xl border border-[#27272A] bg-[#09090B] p-4">
+              <p className="font-mono text-[11px] uppercase tracking-wider text-[#A3E635]">
+                2. Active Study
+              </p>
+              <p className="mt-2 text-sm font-semibold text-[#FAFAFA]">Notes &amp; AI Tutor</p>
+              <p className="mt-1 text-xs leading-relaxed text-[#A1A1AA]">
+                Topic-wise notes and a RAG tutor grounded strictly in your lecture content.
+              </p>
+            </div>
+            <div className="rounded-xl border border-[#27272A] bg-[#09090B] p-4">
+              <p className="font-mono text-[11px] uppercase tracking-wider text-[#A3E635]">
+                3. Recall &amp; Test
+              </p>
+              <p className="mt-2 text-sm font-semibold text-[#FAFAFA]">Flashcards &amp; Quizzes</p>
+              <p className="mt-1 text-xs leading-relaxed text-[#A1A1AA]">
+                Spaced-repetition decks and graded assessments that surface weak topics.
+              </p>
+            </div>
+            <div className="rounded-xl border border-[#27272A] bg-[#09090B] p-4">
+              <p className="font-mono text-[11px] uppercase tracking-wider text-[#A3E635]">
+                4. Continuity
+              </p>
+              <p className="mt-2 text-sm font-semibold text-[#FAFAFA]">Memory &amp; Planner</p>
+              <p className="mt-1 text-xs leading-relaxed text-[#A1A1AA]">
+                Geniffy remembers verified outcomes to schedule focused daily revision.
+              </p>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -126,14 +192,14 @@ export default function LandingPage() {
             How LectureFlow works
           </h2>
           <p className="mt-2 text-sm text-[#A1A1AA]">
-            Three focused steps from raw lecture material to personalized mastery.
+            Three focused steps from raw lecture material to personalized retention.
           </p>
         </div>
         <div className="grid gap-6 md:grid-cols-3">
           {WORKFLOW_STEPS.map((item) => {
             const Icon = item.icon;
             return (
-              <Card key={item.step}>
+              <Card key={item.step} className="transition-colors hover:border-[#3F3F46]">
                 <CardHeader>
                   <div className="mb-3 flex items-center justify-between">
                     <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-[#27272A] bg-[#18181B] text-[#A3E635]">
@@ -166,7 +232,7 @@ export default function LandingPage() {
           {CAPABILITIES.map((cap) => {
             const Icon = cap.icon;
             return (
-              <Card key={cap.title}>
+              <Card key={cap.title} className="transition-colors hover:border-[#3F3F46]">
                 <CardHeader>
                   <div className="mb-2 flex h-9 w-9 items-center justify-center rounded-lg bg-[#18181B] text-[#A3E635]">
                     <Icon className="h-4 w-4" />
@@ -213,20 +279,96 @@ export default function LandingPage() {
         </div>
       </section>
 
+      {/* Privacy & Security */}
+      <section id="security" className="mt-24 scroll-mt-24">
+        <div className="mb-10 text-center">
+          <h2 className="text-2xl font-bold tracking-tight text-[#FAFAFA] sm:text-3xl">
+            Privacy and security by design
+          </h2>
+          <p className="mt-2 text-sm text-[#A1A1AA]">
+            Built with strict data isolation and transparent user controls.
+          </p>
+        </div>
+        <div className="grid gap-5 md:grid-cols-3">
+          <Card>
+            <CardHeader>
+              <Lock className="mb-2 h-5 w-5 text-[#A3E635]" />
+              <CardTitle>Row-Level Security</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <p className="text-sm text-[#A1A1AA]">
+                Every user-owned PostgreSQL table enforces Supabase RLS so your lectures, notes,
+                and quiz history remain strictly private.
+              </p>
+            </CardContent>
+          </Card>
+          <Card>
+            <CardHeader>
+              <ShieldCheck className="mb-2 h-5 w-5 text-[#A3E635]" />
+              <CardTitle>Server-Side Credentials</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <p className="text-sm text-[#A1A1AA]">
+                OpenAI, YouTube, and Geniffy API keys stay strictly on the server and are never
+                exposed to browser bundles.
+              </p>
+            </CardContent>
+          </Card>
+          <Card>
+            <CardHeader>
+              <CheckCircle2 className="mb-2 h-5 w-5 text-[#A3E635]" />
+              <CardTitle>Transparent Memory Control</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <p className="text-sm text-[#A1A1AA]">
+                Inspect every stored preference and outcome in My Memory, delete individual items,
+                or trigger a full memory wipe anytime.
+              </p>
+            </CardContent>
+          </Card>
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section id="faq" className="mx-auto mt-24 max-w-3xl scroll-mt-24">
+        <div className="mb-8 text-center">
+          <h2 className="text-2xl font-bold tracking-tight text-[#FAFAFA] sm:text-3xl">
+            Frequently asked questions
+          </h2>
+        </div>
+        <div className="space-y-3">
+          {FAQS.map((item) => (
+            <details
+              key={item.q}
+              className="group rounded-xl border border-[#27272A] bg-[#111114] px-5 py-4"
+            >
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-medium text-[#FAFAFA]">
+                <span>{item.q}</span>
+                <ChevronDown className="h-4 w-4 shrink-0 text-[#A1A1AA] transition-transform group-open:rotate-180" />
+              </summary>
+              <p className="mt-3 text-sm leading-relaxed text-[#A1A1AA]">{item.a}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+
       {/* Final Call to Action */}
       <section className="mt-24 text-center">
         <h2 className="text-2xl font-bold tracking-tight text-[#FAFAFA] sm:text-3xl">
           Ready to build lasting retention?
         </h2>
         <p className="mt-3 text-sm text-[#A1A1AA]">
-          Open the LectureFlow workspace to explore the dashboard and study architecture.
+          Open the LectureFlow workspace to import your first lecture and start studying.
         </p>
-        <div className="mt-8">
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
           <Button size="lg" asChild>
-            <Link href="/dashboard">
-              Start learning
+            <Link href="/signup">
+              Create free account
               <ArrowRight className="h-4 w-4" />
             </Link>
+          </Button>
+          <Button size="lg" variant="secondary" asChild>
+            <Link href="/dashboard">Open Dashboard</Link>
           </Button>
         </div>
       </section>

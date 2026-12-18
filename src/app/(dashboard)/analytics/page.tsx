@@ -1,14 +1,13 @@
-import { BarChart3 } from "lucide-react";
-import { SectionPlaceholder } from "@/components/shared/section-placeholder";
+import { AnalyticsClient } from "@/components/analytics/AnalyticsClient";
+import { requireUser } from "@/lib/auth/session";
+import { getAnalyticsDashboardData } from "@/services/analytics/analytics.service";
 
-export default function AnalyticsPage() {
-  return (
-    <SectionPlaceholder
-      title="Learning Analytics"
-      description="Topic mastery distribution, quiz performance trends, and study consistency."
-      emptyTitle="No analytics data yet"
-      emptyDescription="Real mastery metrics will populate here after you complete lecture quizzes."
-      icon={BarChart3}
-    />
-  );
+export default async function AnalyticsPage() {
+  const user = await requireUser("/analytics");
+  const initialData = await getAnalyticsDashboardData(user.id, {
+    range: "30d",
+    timeZone: "UTC",
+  });
+
+  return <AnalyticsClient initialData={initialData} />;
 }

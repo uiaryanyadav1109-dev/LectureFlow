@@ -94,3 +94,12 @@ npm run build        # Build production bundle
 ```
 
 _(Note: Live Supabase RLS integration tests in `tests/integration/rls-and-auth.test.ts` run automatically when `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, and `SUPABASE_SERVICE_ROLE_KEY` are set, and skip safely otherwise.)_
+
+
+---
+
+## Phase 9 Implementation: Personalized Revision Planner & Learning Analytics
+
+- **Migration:** `supabase/migrations/007_revision_and_analytics.sql` adds `study_goals`, `study_sessions` (with partial unique index enforcing a single active session per user), and extends `revision_tasks` with deterministic scheduling fields.
+- **Revision Planner (`/revision`):** Study goals & preferences, deterministic evidence-based topic prioritization (`src/lib/revision/prioritizer.ts`), capacity- & deadline-aware schedule generation (`src/lib/revision/scheduler.ts`), Geniffy memory context integration, and Today / Overdue / Upcoming / Weekly views.
+- **Learning Analytics (`/analytics`):** Real-data dashboard powered by recorded `study_sessions`, submitted `quiz_attempts`, `flashcard_reviews`, `revision_tasks`, timezone-aware study streaks, conservative topic performance evaluation (`src/lib/analytics/metrics.ts`), and Recharts visualizations.
