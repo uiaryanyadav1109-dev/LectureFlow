@@ -16,7 +16,8 @@ import {
   GenerationControls,
   type GenerationJobRecord,
 } from "@/components/learning/GenerationControls";
-import { NotesViewer, type LearningNotesRecord } from "@/components/learning/NotesViewer";
+import { type LearningNotesRecord } from "@/components/learning/NotesViewer";
+import { SmartNotesEditor } from "@/components/learning/SmartNotesEditor";
 import { SummaryViewer, type SummaryRecord } from "@/components/learning/SummaryViewer";
 import { TopicsViewer, type ExtractedTopicRecord } from "@/components/learning/TopicsViewer";
 import { Badge } from "@/components/ui/badge";
@@ -72,6 +73,34 @@ export function LectureDetailClient({
   const [deleteOpen, setDeleteOpen] = React.useState(false);
   const [deleting, setDeleting] = React.useState(false);
   const [activeSegId, setActiveSegId] = React.useState<string | null>(null);
+  const [generatingPractice, setGeneratingPractice] = React.useState<
+    "flashcards" | "quiz" | null
+  >(null);
+
+  async function handleGeneratePractice(kind: "flashcards" | "quiz") {
+    setGeneratingPractice(kind);
+    try {
+      const res = await fetch(`/api/lectures/${lecture.id}/generate/${kind}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({}),
+      });
+      const payload = await res.json().catch(() => null);
+      if (!res.ok) {
+        toast.error(payload?.error?.message ?? `Unable to generate ${kind}.`);
+        return;
+      }
+      if (kind === "flashcards") {
+        toast.success(`Generated ${payload.data.cardCount} flashcards!`);
+        router.push(`/flashcards/${payload.data.deckId}`);
+      } else {
+        toast.success(`Generated ${payload.data.questionCount}-question quiz!`);
+        router.push(`/quizzes/${payload.data.quizId}`);
+      }
+    } finally {
+      setGeneratingPractice(null);
+    }
+  }
 
   const timestampedSegments = React.useMemo(
     () => segments.filter((s) => s.start_seconds !== null),
@@ -337,7 +366,7 @@ export function LectureDetailClient({
         </TabsContent>
 
         <TabsContent value="notes">
-          <NotesViewer notes={generated?.notes ?? null} />
+          <SmartNotesEditor lectureTitle={title} notes={generated?.notes ?? null} />
         </TabsContent>
 
         <TabsContent value="topics">
@@ -347,16 +376,42 @@ export function LectureDetailClient({
         <TabsContent value="flashcards">
           <EmptyState
             icon={Layers}
-            title="Flashcard generation coming in the next phase"
-            description="Active-recall flashcards will be generated directly from these transcript segments."
+            title="Generate Active-Recall Flashcards"
+            description="Create a spaced-repetition flashcard deck grounded in this lecture's transcript."
+            action={
+              <Button
+                disabled={segments.length === 0 || generatingPractice !== null}
+                onClick={() => handleGeneratePractice("flashcards")}
+              >
+                {generatingPractice === "flashcards" ? (
+                  <Loader2 className="h-4 w-4 animate-spin" />
+                ) : (
+                  <Layers className="h-4 w-4" />
+                )}
+                Generate Flashcards
+              </Button>
+            }
           />
         </TabsContent>
 
         <TabsContent value="quizzes">
           <EmptyState
             icon={CheckSquare}
-            title="Quiz generation coming in the next phase"
-            description="MCQ and conceptual quizzes with Geniffy outcome tracking will appear here."
+            title="Generate Assessment Quiz"
+            description="Create a server-graded MCQ, True/False, and short-answer quiz from this lecture."
+            action={
+              <Button
+                disabled={segments.length === 0 || generatingPractice !== null}
+                onClick={() => handleGeneratePractice("quiz")}
+              >
+                {generatingPractice === "quiz" ? (
+                  <Loader2 className="h-4 w-4 animate-spin" />
+                ) : (
+                  <CheckSquare className="h-4 w-4" />
+                )}
+                Generate Quiz
+              </Button>
+            }
           />
         </TabsContent>
 

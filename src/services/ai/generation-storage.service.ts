@@ -2,10 +2,7 @@ import "server-only";
 import type { TokenUsage } from "@/lib/ai/client";
 import type { TopicExtractionOutput } from "@/lib/ai/schemas/learning-content.schema";
 import type { StructuredNotesOutput } from "@/lib/ai/schemas/notes.schema";
-import type {
-  DetailedSummaryOutput,
-  ShortSummaryOutput,
-} from "@/lib/ai/schemas/summary.schema";
+import type { DetailedSummaryOutput, ShortSummaryOutput } from "@/lib/ai/schemas/summary.schema";
 import { createClient } from "@/lib/supabase/server";
 
 export type GenerationType = "short_summary" | "detailed_summary" | "notes" | "topics";

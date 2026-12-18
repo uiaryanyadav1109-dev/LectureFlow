@@ -308,6 +308,12 @@ Added in Phase 6: `lecture_summaries` (`short` & `detailed`), `lecture_topics` (
 
 ---
 
+### 3.17 Notes Editing, Spaced Repetition & Quiz Evaluation (`005_notes_flashcards_quizzes.sql`)
+
+Added in Phase 7: extends `learning_notes` (personal notes, bookmarks, completion, `is_user_edited`), `flashcard_decks`, `flashcards` (SM-2 `review_count`, `interval_days`, `ease_factor`, `next_review_at`), `quizzes`, `quiz_questions` (`multi_select`, `true_false`, `short_answer`), and `quiz_attempts` (`in_progress` / `submitted`, `expires_at`, `topic_breakdown`), and adds `flashcard_reviews` and `quiz_attempt_answers` with RLS.
+
+---
+
 ## 4. Row Level Security (RLS) Strategy
 
 RLS is enabled on **every** table (`ALTER TABLE <table> ENABLE ROW LEVEL SECURITY;`) in `supabase/migrations/001_initial_schema.sql`.

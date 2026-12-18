@@ -54,9 +54,7 @@ export function GenerationControls({
         return;
       }
 
-      const personalNote = payload?.data?.personalizationUsed
-        ? " (personalized with Geniffy)"
-        : "";
+      const personalNote = payload?.data?.personalizationUsed ? " (personalized with Geniffy)" : "";
       toast.success(`${label} generated${personalNote}`);
       onGenerated();
       router.refresh();

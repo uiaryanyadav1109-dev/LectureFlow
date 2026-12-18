@@ -7,9 +7,7 @@ export const GROUNDING_RULES = `STRICT GROUNDING RULES:
 4. If the transcript does not contain enough information for a section, state that clearly instead of fabricating facts.
 5. If you add helpful clarifying context not stated by the lecturer, place it ONLY in the designated supplementary field so it is clearly separated from lecture content.`;
 
-export function buildPersonalizationBlock(
-  context: PersonalizedLearningContext | null
-): string {
+export function buildPersonalizationBlock(context: PersonalizedLearningContext | null): string {
   if (!context) {
     return "LEARNER CONTEXT: Use clear, well-structured explanations at intermediate depth.";
   }

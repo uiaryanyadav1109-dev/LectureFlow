@@ -101,9 +101,7 @@ function SummaryPanel({ record }: { record: SummaryRecord | null }) {
                 )}
                 {sec.supplementaryContext && (
                   <div className="rounded-md border border-[#27272A] bg-[#18181B] p-2.5 text-xs text-[#A1A1AA]">
-                    <span className="font-semibold text-[#FAFAFA]">
-                      [Supplementary Context]:{" "}
-                    </span>
+                    <span className="font-semibold text-[#FAFAFA]">[Supplementary Context]: </span>
                     {sec.supplementaryContext}
                   </div>
                 )}

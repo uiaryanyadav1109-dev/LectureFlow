@@ -1,7 +1,4 @@
-import {
-  buildPersonalizationBlock,
-  GROUNDING_RULES,
-} from "@/lib/ai/prompts/explanation.prompt";
+import { buildPersonalizationBlock, GROUNDING_RULES } from "@/lib/ai/prompts/explanation.prompt";
 import type { PersonalizedLearningContext } from "@/lib/geniffy/types";
 
 export function buildNotesPrompts(params: {
@@ -23,10 +20,7 @@ ${GROUNDING_RULES}`,
   };
 }
 
-export function buildTopicsPrompts(params: {
-  lectureTitle: string;
-  transcriptText: string;
-}) {
+export function buildTopicsPrompts(params: { lectureTitle: string; transcriptText: string }) {
   return {
     systemPrompt: `You are an expert curriculum analyst for LectureFlow.
 Extract the main topics and subtopics discussed in the lecture. For each topic, list exact [seg:N] indices, start/end timestamps if available, and provide transparent importanceEvidence explaining why the topic is high, medium, or supporting importance (e.g., repeated discussion, explicit emphasis, core definitions).

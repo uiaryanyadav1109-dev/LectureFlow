@@ -1,8 +1,17 @@
 import { z } from "zod";
 
 export const SourceReferenceSchema = z.object({
-  segmentIndex: z.number().int().nonnegative().describe("Exact 0-based [seg:N] index from transcript"),
-  timestampSeconds: z.number().int().nonnegative().nullable().describe("Start timestamp in seconds if present"),
+  segmentIndex: z
+    .number()
+    .int()
+    .nonnegative()
+    .describe("Exact 0-based [seg:N] index from transcript"),
+  timestampSeconds: z
+    .number()
+    .int()
+    .nonnegative()
+    .nullable()
+    .describe("Start timestamp in seconds if present"),
   quoteSnippet: z.string().min(1).max(200).describe("Brief supporting phrase from the segment"),
 });
 

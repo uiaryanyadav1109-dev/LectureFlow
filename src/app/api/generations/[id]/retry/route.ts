@@ -2,15 +2,9 @@ import { NextResponse } from "next/server";
 import { mapOpenAIError } from "@/lib/ai/client";
 import { getCurrentUser } from "@/lib/auth/session";
 import { checkRateLimit } from "@/lib/security/rate-limit";
-import {
-  GenerationConflictError,
-  retryGenerationJob,
-} from "@/services/ai/ai-orchestrator.service";
+import { GenerationConflictError, retryGenerationJob } from "@/services/ai/ai-orchestrator.service";
 
-export async function POST(
-  _request: Request,
-  { params }: { params: Promise<{ id: string }> }
-) {
+export async function POST(_request: Request, { params }: { params: Promise<{ id: string }> }) {
   const user = await getCurrentUser();
   if (!user) {
     return NextResponse.json(

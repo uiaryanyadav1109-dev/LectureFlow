@@ -6,10 +6,7 @@ const summaryRequestSchema = z.object({
   length: z.enum(["short", "detailed"]).default("short"),
 });
 
-export async function POST(
-  request: Request,
-  { params }: { params: Promise<{ id: string }> }
-) {
+export async function POST(request: Request, { params }: { params: Promise<{ id: string }> }) {
   const body = await request.json().catch(() => ({}));
   const parsed = summaryRequestSchema.safeParse(body);
   if (!parsed.success) {

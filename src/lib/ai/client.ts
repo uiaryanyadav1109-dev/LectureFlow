@@ -1,10 +1,5 @@
 import "server-only";
-import OpenAI, {
-  APIConnectionError,
-  APIError,
-  AuthenticationError,
-  RateLimitError,
-} from "openai";
+import OpenAI, { APIConnectionError, APIError, AuthenticationError, RateLimitError } from "openai";
 import { zodResponseFormat } from "openai/helpers/zod";
 import type { z } from "zod";
 import { OPENAI_MAX_RETRIES, OPENAI_TIMEOUT_MS } from "@/lib/ai/config";
