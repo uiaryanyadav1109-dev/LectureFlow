@@ -206,7 +206,7 @@ export function DashboardShell({
               Authenticated
             </Badge>
             <Button size="sm" asChild>
-              <Link href="/lectures">
+              <Link href="/lectures/new">
                 <PlusCircle className="h-4 w-4" />
                 Import Lecture
               </Link>

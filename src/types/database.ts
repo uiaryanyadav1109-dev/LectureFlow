@@ -4,7 +4,15 @@ export type ExplanationStyle =
 export type DifficultyLevel = "beginner" | "intermediate" | "advanced";
 
 export type LectureStatus =
-  "draft" | "processing" | "ready" | "generating" | "completed" | "failed";
+  | "draft"
+  | "validating"
+  | "uploading"
+  | "processing"
+  | "needs_transcript"
+  | "ready"
+  | "generating"
+  | "completed"
+  | "failed";
 
 export type LectureSourceKind = "youtube" | "transcript_file" | "pasted_notes";
 
@@ -32,6 +40,7 @@ export interface Lecture {
   id: string;
   user_id: string;
   title: string;
+  description: string | null;
   source_kind: LectureSourceKind;
   youtube_video_id: string | null;
   youtube_url: string | null;
