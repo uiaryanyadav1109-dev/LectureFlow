@@ -25,7 +25,11 @@ export function LectureList({ initialLectures }: { initialLectures: Lecture[] })
     const q = search.trim().toLowerCase();
     return lectures
       .filter((l) => {
-        if (q && !l.title.toLowerCase().includes(q) && !(l.channel_name ?? "").toLowerCase().includes(q)) {
+        if (
+          q &&
+          !l.title.toLowerCase().includes(q) &&
+          !(l.channel_name ?? "").toLowerCase().includes(q)
+        ) {
           return false;
         }
         if (sourceFilter !== "all" && l.source_kind !== sourceFilter) return false;

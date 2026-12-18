@@ -169,11 +169,7 @@ export async function renameLecture(
   return data as Lecture;
 }
 
-export async function uploadLectureSourceFile(
-  userId: string,
-  lectureId: string,
-  file: File
-) {
+export async function uploadLectureSourceFile(userId: string, lectureId: string, file: File) {
   const supabase = await createClient();
   const { data: existing } = await supabase
     .from("lectures")
@@ -363,7 +359,10 @@ export async function deleteLecture(userId: string, lectureId: string): Promise<
     .filter((p): p is string => Boolean(p));
 
   if (paths.length > 0) {
-    await supabase.storage.from(STORAGE_BUCKET).remove(paths).catch(() => null);
+    await supabase.storage
+      .from(STORAGE_BUCKET)
+      .remove(paths)
+      .catch(() => null);
   }
 
   const { error, count } = await supabase

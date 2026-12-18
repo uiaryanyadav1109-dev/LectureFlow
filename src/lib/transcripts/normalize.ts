@@ -7,10 +7,7 @@ import type {
   RawCue,
   TranscriptSourceType,
 } from "@/lib/transcripts/types";
-import {
-  MAX_TRANSCRIPT_BYTES,
-  validateTranscriptContent,
-} from "@/lib/transcripts/validation";
+import { MAX_TRANSCRIPT_BYTES, validateTranscriptContent } from "@/lib/transcripts/validation";
 import { parseVtt } from "@/lib/transcripts/vtt";
 
 export { MAX_TRANSCRIPT_BYTES };

@@ -75,9 +75,7 @@ export async function fetchYouTubeMetadata(rawUrl: string): Promise<YouTubeMetad
           const snippet = item.snippet ?? {};
           const durationIso = item.contentDetails?.duration as string | undefined;
           const thumb =
-            snippet.thumbnails?.high?.url ??
-            snippet.thumbnails?.medium?.url ??
-            fallbackThumb;
+            snippet.thumbnails?.high?.url ?? snippet.thumbnails?.medium?.url ?? fallbackThumb;
 
           return {
             videoId,

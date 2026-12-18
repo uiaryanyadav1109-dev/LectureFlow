@@ -15,7 +15,10 @@ function extractSpeakerPrefix(text: string): { speaker: string | null; cleaned: 
 }
 
 export function parseSrt(raw: string): RawCue[] {
-  const normalized = raw.replace(/^\uFEFF/, "").replace(/\r\n/g, "\n").replace(/\r/g, "\n");
+  const normalized = raw
+    .replace(/^\uFEFF/, "")
+    .replace(/\r\n/g, "\n")
+    .replace(/\r/g, "\n");
   const blocks = normalized.split(/\n{2,}/);
   const cues: RawCue[] = [];
 
@@ -29,7 +32,9 @@ export function parseSrt(raw: string): RawCue[] {
     const timingLineIdx = lines.findIndex((l) => l.includes("-->"));
     if (timingLineIdx === -1) continue;
 
-    const [startRaw, endRaw] = lines[timingLineIdx].split("-->").map((p) => p.trim().split(/\s+/)[0]);
+    const [startRaw, endRaw] = lines[timingLineIdx]
+      .split("-->")
+      .map((p) => p.trim().split(/\s+/)[0]);
     const rawStart = startRaw ? parseTimestampToSeconds(startRaw) : null;
     const rawEnd = endRaw ? parseTimestampToSeconds(endRaw) : null;
     const range = validateTimestampRange(rawStart, rawEnd);

@@ -176,8 +176,8 @@ export function LectureDetailClient({
                 <DialogHeader>
                   <DialogTitle>Delete this lecture?</DialogTitle>
                   <DialogDescription>
-                    This permanently removes the lecture, uploaded source files, and all
-                    transcript segments.
+                    This permanently removes the lecture, uploaded source files, and all transcript
+                    segments.
                   </DialogDescription>
                 </DialogHeader>
                 <DialogFooter>

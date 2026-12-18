@@ -118,7 +118,7 @@ export function LectureImportWizard() {
         body: JSON.stringify({
           title: title.trim() || undefined,
           sourceKind,
-          youtubeUrl: preview?.canonicalUrl || (youtubeUrl.trim() || undefined),
+          youtubeUrl: preview?.canonicalUrl || youtubeUrl.trim() || undefined,
         }),
       });
       const createPayload = await createRes.json().catch(() => null);
@@ -259,10 +259,7 @@ export function LectureImportWizard() {
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <Tabs
-            value={inputMode}
-            onValueChange={(v) => setInputMode(v as "file" | "notes")}
-          >
+          <Tabs value={inputMode} onValueChange={(v) => setInputMode(v as "file" | "notes")}>
             <TabsList>
               <TabsTrigger value="file">Upload Transcript (.txt / .srt / .vtt)</TabsTrigger>
               <TabsTrigger value="notes">Paste Notes / Transcript</TabsTrigger>

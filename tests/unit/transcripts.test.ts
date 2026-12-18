@@ -12,9 +12,7 @@ describe("YouTube URL & duration helpers", () => {
       "dQw4w9WgXcQ"
     );
     expect(
-      extractYouTubeVideoId(
-        "https://www.youtube.com/watch?v=dQw4w9WgXcQ&list=PL123&si=tracking"
-      )
+      extractYouTubeVideoId("https://www.youtube.com/watch?v=dQw4w9WgXcQ&list=PL123&si=tracking")
     ).toBe("dQw4w9WgXcQ");
     expect(extractYouTubeVideoId("https://youtu.be/dQw4w9WgXcQ?t=42")).toBe("dQw4w9WgXcQ");
     expect(extractYouTubeVideoId("https://youtube.com/shorts/dQw4w9WgXcQ")).toBe("dQw4w9WgXcQ");

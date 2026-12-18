@@ -2,7 +2,10 @@ import { parseTimestampToSeconds, validateTimestampRange } from "@/lib/transcrip
 import type { RawCue } from "@/lib/transcripts/types";
 
 export function parseVtt(raw: string): RawCue[] {
-  const normalized = raw.replace(/^\uFEFF/, "").replace(/\r\n/g, "\n").replace(/\r/g, "\n");
+  const normalized = raw
+    .replace(/^\uFEFF/, "")
+    .replace(/\r\n/g, "\n")
+    .replace(/\r/g, "\n");
   const blocks = normalized.split(/\n{2,}/);
   const cues: RawCue[] = [];
 

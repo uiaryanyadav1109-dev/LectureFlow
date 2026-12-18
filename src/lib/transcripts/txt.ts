@@ -15,8 +15,14 @@ function parseInlineTimestamp(line: string): { seconds: number | null; text: str
 }
 
 export function parsePlainText(raw: string): RawCue[] {
-  const normalized = raw.replace(/^\uFEFF/, "").replace(/\r\n/g, "\n").replace(/\r/g, "\n");
-  const lines = normalized.split("\n").map((l) => l.trim()).filter(Boolean);
+  const normalized = raw
+    .replace(/^\uFEFF/, "")
+    .replace(/\r\n/g, "\n")
+    .replace(/\r/g, "\n");
+  const lines = normalized
+    .split("\n")
+    .map((l) => l.trim())
+    .filter(Boolean);
   const cues: RawCue[] = [];
   let buffer = "";
 

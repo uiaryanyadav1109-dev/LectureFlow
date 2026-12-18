@@ -6,11 +6,10 @@ interface BucketEntry {
 
 const buckets = new Map<string, BucketEntry>();
 
-export function checkRateLimit(params: {
-  key: string;
-  limit: number;
-  windowMs: number;
-}): { allowed: boolean; retryAfterSeconds: number } {
+export function checkRateLimit(params: { key: string; limit: number; windowMs: number }): {
+  allowed: boolean;
+  retryAfterSeconds: number;
+} {
   const now = Date.now();
   const cutoff = now - params.windowMs;
   const entry = buckets.get(params.key) ?? { timestamps: [] };

@@ -41,9 +41,15 @@ vi.mock("@/lib/youtube/metadata", () => ({
 }));
 
 import { POST as postLecture } from "@/app/api/lectures/route";
-import { DELETE as deleteLectureRoute, PATCH as patchLectureRoute } from "@/app/api/lectures/[id]/route";
+import {
+  DELETE as deleteLectureRoute,
+  PATCH as patchLectureRoute,
+} from "@/app/api/lectures/[id]/route";
 import { POST as processRoute } from "@/app/api/lectures/[id]/process/route";
-import { GET as getTranscriptRoute, POST as postTranscript } from "@/app/api/lectures/[id]/transcript/route";
+import {
+  GET as getTranscriptRoute,
+  POST as postTranscript,
+} from "@/app/api/lectures/[id]/transcript/route";
 import { POST as uploadRoute } from "@/app/api/lectures/[id]/upload/route";
 import { POST as postYoutubeMeta } from "@/app/api/lectures/youtube-metadata/route";
 
