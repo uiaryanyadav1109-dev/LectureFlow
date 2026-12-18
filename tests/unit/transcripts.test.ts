@@ -31,7 +31,7 @@ describe("YouTube URL & duration helpers", () => {
 describe("Timestamp & Filename Security", () => {
   it("validates timestamp ranges and rejects end < start", () => {
     expect(parseTimestampToSeconds("01:02:03,500")).toBe(3723);
-    expect(validateTimestampRange(30, 10)).toEqual({ valid: true, start: 30, end: 30 });
+    expect(validateTimestampRange(30, 10)).toEqual({ valid: false, start: 30, end: 30 });
     expect(validateTimestampRange(-5, 10).valid).toBe(false);
   });
 

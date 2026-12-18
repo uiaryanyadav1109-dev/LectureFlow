@@ -302,6 +302,12 @@ Added in Phase 5: expands `lectures.status` (`draft | validating | uploading | p
 
 ---
 
+### 3.16 AI Generation Tables (`004_ai_generations.sql`)
+
+Added in Phase 6: `lecture_summaries` (`short` & `detailed`), `lecture_topics` (with verified `source_segment_indices`, timestamps, and `importance_evidence`), and `generation_jobs` (with partial unique index `idx_generation_jobs_active_unique` preventing duplicate concurrent jobs). All three enforce `auth.uid() = user_id` via RLS.
+
+---
+
 ## 4. Row Level Security (RLS) Strategy
 
 RLS is enabled on **every** table (`ALTER TABLE <table> ENABLE ROW LEVEL SECURITY;`) in `supabase/migrations/001_initial_schema.sql`.

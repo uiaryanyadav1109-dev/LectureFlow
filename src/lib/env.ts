@@ -16,15 +16,22 @@ const geniffyEnvSchema = z.object({
   GENIFFY_API_KEY: z.string().min(1, "GENIFFY_API_KEY is required"),
 });
 
+const openAIEnvSchema = z.object({
+  OPENAI_API_KEY: z.string().min(1, "OPENAI_API_KEY is required"),
+  OPENAI_MODEL: z.string().trim().min(1).default("gpt-4o-mini"),
+});
+
 const fullServerEnvSchema = supabaseAdminEnvSchema.extend({
   GENIFFY_API_KEY: z.string().optional(),
   OPENAI_API_KEY: z.string().optional(),
+  OPENAI_MODEL: z.string().optional(),
   YOUTUBE_API_KEY: z.string().optional(),
 });
 
 export type SupabaseServerEnv = z.infer<typeof supabaseServerEnvSchema>;
 export type SupabaseAdminEnv = z.infer<typeof supabaseAdminEnvSchema>;
 export type GeniffyServerEnv = z.infer<typeof geniffyEnvSchema>;
+export type OpenAIServerEnv = z.infer<typeof openAIEnvSchema>;
 export type ServerEnv = z.infer<typeof fullServerEnvSchema>;
 
 function formatIssues(error: z.ZodError): string {
@@ -67,6 +74,19 @@ export function getGeniffyServerEnv(): GeniffyServerEnv {
 
   if (!parsed.success) {
     throw new Error(`Invalid Geniffy configuration: ${formatIssues(parsed.error)}`);
+  }
+
+  return parsed.data;
+}
+
+export function getOpenAIServerEnv(): OpenAIServerEnv {
+  const parsed = openAIEnvSchema.safeParse({
+    OPENAI_API_KEY: process.env.OPENAI_API_KEY,
+    OPENAI_MODEL: process.env.OPENAI_MODEL || undefined,
+  });
+
+  if (!parsed.success) {
+    throw new Error(`Invalid OpenAI configuration: ${formatIssues(parsed.error)}`);
   }
 
   return parsed.data;

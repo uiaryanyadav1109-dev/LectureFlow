@@ -3,7 +3,6 @@
 import * as React from "react";
 import { useRouter } from "next/navigation";
 import {
-  BookOpen,
   CheckSquare,
   ExternalLink,
   Layers,
@@ -13,6 +12,13 @@ import {
   Trash2,
 } from "lucide-react";
 import { toast } from "sonner";
+import {
+  GenerationControls,
+  type GenerationJobRecord,
+} from "@/components/learning/GenerationControls";
+import { NotesViewer, type LearningNotesRecord } from "@/components/learning/NotesViewer";
+import { SummaryViewer, type SummaryRecord } from "@/components/learning/SummaryViewer";
+import { TopicsViewer, type ExtractedTopicRecord } from "@/components/learning/TopicsViewer";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -41,12 +47,22 @@ interface SegmentItem {
   content: string;
 }
 
+interface GeneratedPayload {
+  shortSummary: SummaryRecord | null;
+  detailedSummary: SummaryRecord | null;
+  notes: LearningNotesRecord | null;
+  topics: ExtractedTopicRecord[];
+  jobs: GenerationJobRecord[];
+}
+
 export function LectureDetailClient({
   lecture,
   segments,
+  generated,
 }: {
   lecture: Lecture;
   segments: SegmentItem[];
+  generated: GeneratedPayload | null;
 }) {
   const router = useRouter();
   const [title, setTitle] = React.useState(lecture.title);
@@ -229,10 +245,19 @@ export function LectureDetailClient({
         </Card>
       )}
 
-      <Tabs defaultValue="transcript">
+      <GenerationControls
+        lectureId={lecture.id}
+        hasTranscript={segments.length > 0}
+        jobs={generated?.jobs ?? []}
+        onGenerated={() => router.refresh()}
+      />
+
+      <Tabs defaultValue={generated?.notes ? "notes" : "transcript"}>
         <TabsList className="flex-wrap">
           <TabsTrigger value="transcript">Transcript ({segments.length})</TabsTrigger>
-          <TabsTrigger value="notes">Notes &amp; Summaries</TabsTrigger>
+          <TabsTrigger value="summaries">Summaries</TabsTrigger>
+          <TabsTrigger value="notes">Structured Notes</TabsTrigger>
+          <TabsTrigger value="topics">Topics ({generated?.topics.length ?? 0})</TabsTrigger>
           <TabsTrigger value="flashcards">Flashcards</TabsTrigger>
           <TabsTrigger value="quizzes">Quizzes</TabsTrigger>
           <TabsTrigger value="tutor">AI Tutor</TabsTrigger>
@@ -304,12 +329,19 @@ export function LectureDetailClient({
           </Card>
         </TabsContent>
 
-        <TabsContent value="notes">
-          <EmptyState
-            icon={BookOpen}
-            title="AI Notes & Summaries coming in the next phase"
-            description="Your normalized transcript is ready for structured summaries, definitions, and topic-wise notes."
+        <TabsContent value="summaries">
+          <SummaryViewer
+            shortSummary={generated?.shortSummary ?? null}
+            detailedSummary={generated?.detailedSummary ?? null}
           />
+        </TabsContent>
+
+        <TabsContent value="notes">
+          <NotesViewer notes={generated?.notes ?? null} />
+        </TabsContent>
+
+        <TabsContent value="topics">
+          <TopicsViewer topics={generated?.topics ?? []} />
         </TabsContent>
 
         <TabsContent value="flashcards">
