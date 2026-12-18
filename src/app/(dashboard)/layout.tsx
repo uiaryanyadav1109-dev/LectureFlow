@@ -10,7 +10,5 @@ export default async function DashboardLayout({ children }: { children: React.Re
   const email = profile?.email ?? user.email ?? "";
   const avatarUrl = profile?.avatar_url ?? null;
 
-  return (
-    <DashboardShell user={{ displayName, email, avatarUrl }}>{children}</DashboardShell>
-  );
+  return <DashboardShell user={{ displayName, email, avatarUrl }}>{children}</DashboardShell>;
 }

@@ -18,9 +18,7 @@ export function AuthCard({ title, description, children, footer }: AuthCardProps
             <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#A3E635] text-[#09090B]">
               <Sparkles className="h-4 w-4" />
             </span>
-            <span className="text-lg font-semibold tracking-tight text-[#FAFAFA]">
-              LectureFlow
-            </span>
+            <span className="text-lg font-semibold tracking-tight text-[#FAFAFA]">LectureFlow</span>
           </Link>
         </div>
 

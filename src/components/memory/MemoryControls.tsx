@@ -32,15 +32,11 @@ export function MemoryControls({ initialPreferences, onUpdated }: MemoryControls
   const [explanationStyle, setExplanationStyle] = React.useState(
     initialPreferences.explanationStyle
   );
-  const [difficultyLevel, setDifficultyLevel] = React.useState(
-    initialPreferences.difficultyLevel
-  );
+  const [difficultyLevel, setDifficultyLevel] = React.useState(initialPreferences.difficultyLevel);
   const [sessionMinutes, setSessionMinutes] = React.useState(
     String(initialPreferences.sessionMinutes)
   );
-  const [goalsText, setGoalsText] = React.useState(
-    initialPreferences.learningGoals.join("\n")
-  );
+  const [goalsText, setGoalsText] = React.useState(initialPreferences.learningGoals.join("\n"));
   const [preferredLanguage, setPreferredLanguage] = React.useState("");
   const [explicitInstruction, setExplicitInstruction] = React.useState("");
   const [saving, setSaving] = React.useState(false);
@@ -132,8 +128,8 @@ export function MemoryControls({ initialPreferences, onUpdated }: MemoryControls
         <CardHeader>
           <CardTitle>Explicit Preferences &amp; Learning Goals</CardTitle>
           <CardDescription>
-            Update how LectureFlow adapts explanations. Saved preferences are explicitly
-            confirmed and synced to your Geniffy space.
+            Update how LectureFlow adapts explanations. Saved preferences are explicitly confirmed
+            and synced to your Geniffy space.
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -253,8 +249,8 @@ export function MemoryControls({ initialPreferences, onUpdated }: MemoryControls
         <CardHeader>
           <CardTitle className="text-[#EF4444]">Privacy &amp; Forget Me</CardTitle>
           <CardDescription>
-            Permanently erase all memories stored in your Geniffy space and clear your
-            synced learning goals.
+            Permanently erase all memories stored in your Geniffy space and clear your synced
+            learning goals.
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -269,8 +265,8 @@ export function MemoryControls({ initialPreferences, onUpdated }: MemoryControls
               <DialogHeader>
                 <DialogTitle>Erase all Geniffy memory?</DialogTitle>
                 <DialogDescription>
-                  This action permanently deletes your Geniffy memory space and clears your
-                  saved learning goals. Type <span className="font-mono text-[#FAFAFA]">FORGET_ALL</span>{" "}
+                  This action permanently deletes your Geniffy memory space and clears your saved
+                  learning goals. Type <span className="font-mono text-[#FAFAFA]">FORGET_ALL</span>{" "}
                   below to confirm.
                 </DialogDescription>
               </DialogHeader>
@@ -280,11 +276,7 @@ export function MemoryControls({ initialPreferences, onUpdated }: MemoryControls
                 placeholder="Type FORGET_ALL"
               />
               <DialogFooter>
-                <Button
-                  variant="outline"
-                  onClick={() => setForgetOpen(false)}
-                  disabled={purging}
-                >
+                <Button variant="outline" onClick={() => setForgetOpen(false)} disabled={purging}>
                   Cancel
                 </Button>
                 <Button

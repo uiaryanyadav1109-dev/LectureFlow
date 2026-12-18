@@ -117,9 +117,7 @@ function LoginForm() {
             disabled={isSubmitting}
             {...register("password")}
           />
-          {errors.password && (
-            <p className="text-xs text-[#EF4444]">{errors.password.message}</p>
-          )}
+          {errors.password && <p className="text-xs text-[#EF4444]">{errors.password.message}</p>}
         </div>
 
         <Button type="submit" className="w-full" disabled={isSubmitting}>

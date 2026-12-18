@@ -11,11 +11,7 @@ import {
   UsageLimitError,
 } from "geniffy";
 import { getGeniffyServerEnv } from "@/lib/env";
-import {
-  GENIFFY_MAX_RETRIES,
-  GENIFFY_TIMEOUT_MS,
-  spaceIdForUser,
-} from "@/lib/geniffy/config";
+import { GENIFFY_MAX_RETRIES, GENIFFY_TIMEOUT_MS, spaceIdForUser } from "@/lib/geniffy/config";
 
 let cachedClient: Geniffy | null = null;
 let cachedKeyHash: string | null = null;

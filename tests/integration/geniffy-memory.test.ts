@@ -1,10 +1,19 @@
+// @vitest-environment node
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-const mockGetCurrentUser = vi.fn();
-const mockSpaceList = vi.fn();
-const mockSpaceSearch = vi.fn();
-const mockSpaceDeleteMemory = vi.fn();
-const mockForgetSpace = vi.fn();
+const {
+  mockGetCurrentUser,
+  mockSpaceList,
+  mockSpaceSearch,
+  mockSpaceDeleteMemory,
+  mockForgetSpace,
+} = vi.hoisted(() => ({
+  mockGetCurrentUser: vi.fn(),
+  mockSpaceList: vi.fn(),
+  mockSpaceSearch: vi.fn(),
+  mockSpaceDeleteMemory: vi.fn(),
+  mockForgetSpace: vi.fn(),
+}));
 
 vi.mock("@/lib/auth/session", () => ({
   getCurrentUser: mockGetCurrentUser,

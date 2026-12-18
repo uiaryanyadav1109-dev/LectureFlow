@@ -27,6 +27,7 @@ LectureFlow is an AI-powered learning platform that transforms educational YouTu
 ## Supabase Setup Guide
 
 ### 1. Create a Supabase Project
+
 1. Sign in to [supabase.com](https://supabase.com) and create a new project.
 2. From **Project Settings → API**, copy:
    - **Project URL** → `NEXT_PUBLIC_SUPABASE_URL`
@@ -34,11 +35,15 @@ LectureFlow is an AI-powered learning platform that transforms educational YouTu
    - **Service role key** (keep strictly server-only) → `SUPABASE_SERVICE_ROLE_KEY`
 
 ### 2. Configure Environment Variables
+
 Copy `.env.example` to `.env.local` (never commit `.env.local`):
+
 ```bash
 cp .env.example .env.local
 ```
+
 Set the Supabase keys required for Phase 3:
+
 ```env
 NEXT_PUBLIC_SUPABASE_URL=https://your-project-ref.supabase.co
 NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=your-publishable-key
@@ -46,15 +51,20 @@ SUPABASE_SERVICE_ROLE_KEY=your-service-role-key
 ```
 
 ### 3. Apply Database Migrations
+
 Apply `supabase/migrations/001_initial_schema.sql` using the Supabase CLI or SQL Editor:
+
 ```bash
 npx supabase link --project-ref <your-project-ref>
 npx supabase db push
 ```
+
 Alternatively, paste the contents of `supabase/migrations/001_initial_schema.sql` into the **Supabase SQL Editor** and run it.
 
 ### 4. Configure Email Verification & Password Recovery URLs
+
 In **Supabase Dashboard → Authentication → URL Configuration**:
+
 - **Site URL:** `http://localhost:3000` (or your production domain)
 - **Redirect URLs:** Add:
   - `http://localhost:3000/auth/callback`
@@ -62,6 +72,7 @@ In **Supabase Dashboard → Authentication → URL Configuration**:
   - `http://localhost:3000/auth/confirm`
 
 ### 5. How Row-Level Security (RLS) Protects Data
+
 Every table in `001_initial_schema.sql` has `ENABLE ROW LEVEL SECURITY` with explicit `SELECT`, `INSERT`, `UPDATE`, and `DELETE` policies scoped to `auth.uid() = user_id` (or `auth.uid() = id` on `profiles`). User-facing queries use the authenticated user's JWT via `@supabase/ssr`, so PostgreSQL enforces data isolation at the database layer.
 
 ---
@@ -78,4 +89,4 @@ npm run test         # Run Vitest unit & integration tests
 npm run build        # Build production bundle
 ```
 
-*(Note: Live Supabase RLS integration tests in `tests/integration/rls-and-auth.test.ts` run automatically when `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, and `SUPABASE_SERVICE_ROLE_KEY` are set, and skip safely otherwise.)*
+_(Note: Live Supabase RLS integration tests in `tests/integration/rls-and-auth.test.ts` run automatically when `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, and `SUPABASE_SERVICE_ROLE_KEY` are set, and skip safely otherwise.)_

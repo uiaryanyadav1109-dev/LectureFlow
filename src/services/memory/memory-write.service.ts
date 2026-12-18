@@ -1,10 +1,7 @@
 import "server-only";
 import { getUserMemorySpace, isGeniffyConfigured, mapGeniffyError } from "@/lib/geniffy/client";
 import { createClient } from "@/lib/supabase/server";
-import {
-  memoryPreferencesUpdateSchema,
-  memoryWriteSchema,
-} from "@/lib/validation/memory";
+import { memoryPreferencesUpdateSchema, memoryWriteSchema } from "@/lib/validation/memory";
 import { recordMemoryEvent, upsertMemoryProfile } from "@/services/memory/memory.service";
 
 const SENSITIVE_PATTERN = /(sk-[a-zA-Z0-9]{16,}|GENIFFY_API_KEY|SUPABASE_SERVICE_ROLE_KEY)/;
@@ -145,7 +142,9 @@ export async function syncPreferencesToMemory(userId: string, rawInput: unknown)
     `Explicit learner preference: explanation style is ${prefs.explanationStyle.replace(/_/g, " ")}.`,
     `Preferred difficulty level is ${prefs.difficultyLevel}.`,
     `Preferred study session length is ${prefs.sessionMinutes} minutes.`,
-    prefs.preferredLanguage ? `Preferred programming language for examples: ${prefs.preferredLanguage}.` : "",
+    prefs.preferredLanguage
+      ? `Preferred programming language for examples: ${prefs.preferredLanguage}.`
+      : "",
     prefs.explicitInstruction ? `Explicit study instruction: ${prefs.explicitInstruction}.` : "",
   ]
     .filter(Boolean)

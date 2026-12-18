@@ -88,9 +88,7 @@ export default function ResetPasswordPage() {
               disabled={isSubmitting}
               {...register("password")}
             />
-            {errors.password && (
-              <p className="text-xs text-[#EF4444]">{errors.password.message}</p>
-            )}
+            {errors.password && <p className="text-xs text-[#EF4444]">{errors.password.message}</p>}
           </div>
 
           <div className="space-y-1.5">

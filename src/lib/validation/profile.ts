@@ -9,10 +9,7 @@ export const profileUpdateSchema = z.object({
   avatarUrl: z
     .string()
     .trim()
-    .refine(
-      (val) => val === "" || /^https:\/\/.+/.test(val),
-      "Avatar URL must start with https://"
-    )
+    .refine((val) => val === "" || /^https:\/\/.+/.test(val), "Avatar URL must start with https://")
     .optional(),
 });
 

@@ -34,6 +34,9 @@ export async function GET(request: NextRequest) {
     }
   }
 
-  const target = type === "recovery" ? "/forgot-password?error=expired_link" : "/login?error=invalid_or_expired_link";
+  const target =
+    type === "recovery"
+      ? "/forgot-password?error=expired_link"
+      : "/login?error=invalid_or_expired_link";
   return NextResponse.redirect(`${origin}${target}`);
 }

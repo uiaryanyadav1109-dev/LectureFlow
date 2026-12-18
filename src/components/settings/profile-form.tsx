@@ -96,9 +96,7 @@ export function ProfileForm({
               placeholder="Your name"
               {...register("fullName")}
             />
-            {errors.fullName && (
-              <p className="text-xs text-[#EF4444]">{errors.fullName.message}</p>
-            )}
+            {errors.fullName && <p className="text-xs text-[#EF4444]">{errors.fullName.message}</p>}
           </div>
 
           <div className="space-y-1.5">

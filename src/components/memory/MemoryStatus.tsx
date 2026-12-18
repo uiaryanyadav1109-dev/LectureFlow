@@ -32,9 +32,7 @@ export function MemoryStatus({
           <Badge variant={connected ? "success" : "warning"}>
             {connected ? "Connected" : "Unavailable"}
           </Badge>
-          {statusMessage && (
-            <p className="mt-2 text-xs text-[#A1A1AA]">{statusMessage}</p>
-          )}
+          {statusMessage && <p className="mt-2 text-xs text-[#A1A1AA]">{statusMessage}</p>}
         </CardContent>
       </Card>
 
@@ -55,17 +53,13 @@ export function MemoryStatus({
 
       <Card>
         <CardHeader className="pb-2">
-          <CardTitle className="text-xs font-medium text-[#A1A1AA]">
-            Stored Memories
-          </CardTitle>
+          <CardTitle className="text-xs font-medium text-[#A1A1AA]">Stored Memories</CardTitle>
         </CardHeader>
         <CardContent>
           <div className="text-2xl font-bold text-[#FAFAFA]">
             {totalMemories !== null ? totalMemories : "—"}
           </div>
-          <p className="mt-1 text-xs text-[#A1A1AA]">
-            Explicit statements &amp; verified outcomes
-          </p>
+          <p className="mt-1 text-xs text-[#A1A1AA]">Explicit statements &amp; verified outcomes</p>
         </CardContent>
       </Card>
     </div>

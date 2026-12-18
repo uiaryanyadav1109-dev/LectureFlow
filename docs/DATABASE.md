@@ -291,6 +291,7 @@ Actionable revision queue generated from weak topics and Geniffy context.
 ---
 
 ### 3.14 `memory_profiles` & `memory_events` (`002_memory_tables.sql`)
+
 Added in Phase 4 to track per-user Geniffy space status (`active | degraded | cleared`) and non-sensitive memory operation audit events (`add | delete_item | forget_space | sync_preferences`) without storing raw memory payloads or secrets. Both enforce `auth.uid() = user_id` via RLS.
 
 ---

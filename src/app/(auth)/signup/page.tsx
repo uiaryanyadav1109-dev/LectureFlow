@@ -128,9 +128,7 @@ export default function SignUpPage() {
             disabled={isSubmitting}
             {...register("fullName")}
           />
-          {errors.fullName && (
-            <p className="text-xs text-[#EF4444]">{errors.fullName.message}</p>
-          )}
+          {errors.fullName && <p className="text-xs text-[#EF4444]">{errors.fullName.message}</p>}
         </div>
 
         <div className="space-y-1.5">
@@ -159,9 +157,7 @@ export default function SignUpPage() {
             disabled={isSubmitting}
             {...register("password")}
           />
-          {errors.password && (
-            <p className="text-xs text-[#EF4444]">{errors.password.message}</p>
-          )}
+          {errors.password && <p className="text-xs text-[#EF4444]">{errors.password.message}</p>}
         </div>
 
         <div className="space-y-1.5">
@@ -189,8 +185,8 @@ export default function SignUpPage() {
               {...register("acceptTerms")}
             />
             <span>
-              I agree to the LectureFlow Terms of Service and Privacy Policy for storing my
-              account and study workspace data.
+              I agree to the LectureFlow Terms of Service and Privacy Policy for storing my account
+              and study workspace data.
             </span>
           </label>
           {errors.acceptTerms && (

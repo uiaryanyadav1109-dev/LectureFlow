@@ -184,10 +184,7 @@ export async function forgetAllUserMemory(
 
   const supabase = await createClient();
   // Reset application-side learning goals and record non-sensitive erasure event
-  await supabase
-    .from("learner_preferences")
-    .update({ learning_goals: [] })
-    .eq("user_id", userId);
+  await supabase.from("learner_preferences").update({ learning_goals: [] }).eq("user_id", userId);
 
   await Promise.all([
     upsertMemoryProfile({

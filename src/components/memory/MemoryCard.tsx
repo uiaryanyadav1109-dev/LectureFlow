@@ -49,9 +49,7 @@ export function MemoryCard({ item, onForget }: MemoryCardProps) {
       <CardContent className="flex flex-col gap-3 p-4 sm:flex-row sm:items-start sm:justify-between">
         <div className="space-y-2">
           <div className="flex flex-wrap items-center gap-2">
-            <Badge variant="accent">
-              {CATEGORY_LABELS[item.category] ?? item.category}
-            </Badge>
+            <Badge variant="accent">{CATEGORY_LABELS[item.category] ?? item.category}</Badge>
             <Badge variant={item.sourceType === "explicit" ? "outline" : "success"}>
               {item.sourceType === "explicit"
                 ? "Explicitly Provided"
@@ -87,8 +85,8 @@ export function MemoryCard({ item, onForget }: MemoryCardProps) {
             <DialogHeader>
               <DialogTitle>Forget this memory?</DialogTitle>
               <DialogDescription>
-                This permanently removes memory #{item.id} from your Geniffy space. Future
-                tutoring and revision plans will no longer use it.
+                This permanently removes memory #{item.id} from your Geniffy space. Future tutoring
+                and revision plans will no longer use it.
               </DialogDescription>
             </DialogHeader>
             <DialogFooter>

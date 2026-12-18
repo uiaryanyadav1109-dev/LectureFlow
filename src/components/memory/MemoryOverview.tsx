@@ -16,13 +16,17 @@ import type { MemoryOverviewData, NormalizedMemoryItem } from "@/lib/geniffy/typ
 
 export function MemoryOverview({ initialData }: { initialData: MemoryOverviewData }) {
   const router = useRouter();
-  const [memories, setMemories] = React.useState<NormalizedMemoryItem[]>(initialData.memories);
+  const [searchResults, setSearchResults] = React.useState<NormalizedMemoryItem[] | null>(null);
+  const [forgottenIds, setForgottenIds] = React.useState<number[]>([]);
   const [searchQuery, setSearchQuery] = React.useState("");
   const [searching, setSearching] = React.useState(false);
 
-  React.useEffect(() => {
-    setMemories(initialData.memories);
-  }, [initialData.memories]);
+  const memories = React.useMemo(() => {
+    const base = searchResults ?? initialData.memories;
+    if (forgottenIds.length === 0) return base;
+    const hidden = new Set(forgottenIds);
+    return base.filter((m) => !hidden.has(m.id));
+  }, [searchResults, initialData.memories, forgottenIds]);
 
   async function handleForgetItem(memoryId: number) {
     const response = await fetch("/api/memory/forget", {
@@ -37,7 +41,7 @@ export function MemoryOverview({ initialData }: { initialData: MemoryOverviewDat
       return;
     }
 
-    setMemories((prev) => prev.filter((m) => m.id !== memoryId));
+    setForgottenIds((prev) => [...prev, memoryId]);
     toast.success(`Forgot memory #${memoryId}`);
     router.refresh();
   }
@@ -45,7 +49,7 @@ export function MemoryOverview({ initialData }: { initialData: MemoryOverviewDat
   async function handleSearch(e: React.FormEvent) {
     e.preventDefault();
     if (!searchQuery.trim()) {
-      setMemories(initialData.memories);
+      setSearchResults(null);
       return;
     }
 
@@ -63,7 +67,7 @@ export function MemoryOverview({ initialData }: { initialData: MemoryOverviewDat
         return;
       }
 
-      setMemories(payload?.data?.results ?? []);
+      setSearchResults(payload?.data?.results ?? []);
     } finally {
       setSearching(false);
     }
@@ -106,7 +110,13 @@ export function MemoryOverview({ initialData }: { initialData: MemoryOverviewDat
         </div>
 
         {(
-          ["all", "learning_preference", "learning_goal", "topic_progress", "learning_history"] as const
+          [
+            "all",
+            "learning_preference",
+            "learning_goal",
+            "topic_progress",
+            "learning_history",
+          ] as const
         ).map((tab) => (
           <TabsContent key={tab} value={tab} className="space-y-3">
             {byCategory(tab).length === 0 ? (
@@ -144,8 +154,8 @@ export function MemoryOverview({ initialData }: { initialData: MemoryOverviewDat
                   className="flex flex-wrap items-center justify-between gap-2 border-b border-[#27272A] pb-2 last:border-0"
                 >
                   <span>
-                    <span className="font-mono text-[#FAFAFA]">{ev.operation}</span> •{" "}
-                    {ev.category} ({ev.source})
+                    <span className="font-mono text-[#FAFAFA]">{ev.operation}</span> • {ev.category}{" "}
+                    ({ev.source})
                   </span>
                   <span className="font-mono">
                     {ev.status} • {new Date(ev.createdAt).toLocaleString()}
