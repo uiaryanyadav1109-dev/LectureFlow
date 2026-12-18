@@ -31,7 +31,7 @@ export default async function FlashcardDeckPage({
       <FlashcardStudyClient
         deck={data.deck}
         initialCards={data.cards}
-        serverNowMs={Date.now()}
+        serverNowMs={data.serverNowMs}
       />
     </div>
   );

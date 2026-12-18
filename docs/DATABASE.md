@@ -314,6 +314,12 @@ Added in Phase 7: extends `learning_notes` (personal notes, bookmarks, completio
 
 ---
 
+### 3.18 AI Tutor Conversations & Messages (`006_ai_tutor.sql`)
+
+Added in Phase 8: `tutor_conversations` (links user + optional `lecture_id`, `teaching_mode`) and `tutor_messages` (`role`, `content`, verified `sources` jsonb, `metadata` jsonb). Both enforce `auth.uid() = user_id` via RLS.
+
+---
+
 ## 4. Row Level Security (RLS) Strategy
 
 RLS is enabled on **every** table (`ALTER TABLE <table> ENABLE ROW LEVEL SECURITY;`) in `supabase/migrations/001_initial_schema.sql`.

@@ -65,7 +65,7 @@ export async function getDeckWithCards(userId: string, deckId: string) {
     .eq("user_id", userId)
     .order("created_at", { ascending: true });
 
-  return { deck, cards: cards ?? [] };
+  return { deck, cards: cards ?? [], serverNowMs: Date.now() };
 }
 
 export async function updateDeck(

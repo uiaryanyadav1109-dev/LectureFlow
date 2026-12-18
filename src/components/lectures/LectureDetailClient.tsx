@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
   CheckSquare,
@@ -418,8 +419,16 @@ export function LectureDetailClient({
         <TabsContent value="tutor">
           <EmptyState
             icon={MessageSquare}
-            title="Grounded AI Tutor coming in the next phase"
-            description="Ask questions grounded in these timestamped segments and personalized with your Geniffy memory."
+            title="Ask the Personalized AI Tutor"
+            description="Launch a source-grounded tutor session pre-loaded with this lecture's transcript, notes, and your Geniffy memory."
+            action={
+              <Button asChild>
+                <Link href={`/tutor?lectureId=${lecture.id}`}>
+                  <MessageSquare className="h-4 w-4" />
+                  Open in AI Tutor
+                </Link>
+              </Button>
+            }
           />
         </TabsContent>
       </Tabs>
