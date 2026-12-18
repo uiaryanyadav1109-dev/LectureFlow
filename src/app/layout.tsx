@@ -1,21 +1,26 @@
 import type { Metadata } from "next";
-import { Inter, JetBrains_Mono } from "next/font/google";
+import { Geist, Geist_Mono } from "next/font/google";
+import { ThemeProvider } from "next-themes";
+import { Toaster } from "sonner";
+import { siteConfig } from "@/config/site";
 import "./globals.css";
 
-const inter = Inter({
+const geistSans = Geist({
+  variable: "--font-geist-sans",
   subsets: ["latin"],
-  variable: "--font-sans",
 });
 
-const jetbrainsMono = JetBrains_Mono({
+const geistMono = Geist_Mono({
+  variable: "--font-geist-mono",
   subsets: ["latin"],
-  variable: "--font-mono",
 });
 
 export const metadata: Metadata = {
-  title: "LectureFlow — Turn lectures into lasting knowledge",
-  description:
-    "AI-powered learning platform that transforms YouTube lectures and transcripts into structured notes, flashcards, quizzes, and personalized revision with Geniffy persistent memory.",
+  title: {
+    default: `${siteConfig.name} — ${siteConfig.tagline}`,
+    template: `%s | ${siteConfig.name}`,
+  },
+  description: siteConfig.description,
 };
 
 export default function RootLayout({
@@ -24,9 +29,25 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable} dark`}>
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={`${geistSans.variable} ${geistMono.variable} dark`}
+    >
       <body className="min-h-screen bg-[#09090B] text-[#FAFAFA] antialiased selection:bg-[#A3E635] selection:text-[#09090B]">
-        {children}
+        <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false}>
+          {children}
+          <Toaster
+            theme="dark"
+            toastOptions={{
+              style: {
+                background: "#111114",
+                border: "1px solid #27272A",
+                color: "#FAFAFA",
+              },
+            }}
+          />
+        </ThemeProvider>
       </body>
     </html>
   );
