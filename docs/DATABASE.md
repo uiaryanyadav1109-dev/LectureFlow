@@ -296,6 +296,12 @@ Added in Phase 4 to track per-user Geniffy space status (`active | degraded | cl
 
 ---
 
+### 3.15 Private Storage & Lecture States (`003_lectures_storage.sql`)
+
+Added in Phase 5: expands `lectures.status` (`draft | validating | uploading | processing | needs_transcript | ready | generating | completed | failed`), adds `description` on `lectures`, adds `mime_type`, `storage_path`, and `content_hash` on `lecture_sources`, and provisions the private `lecture-sources` Supabase Storage bucket (5 MB limit) with user-folder RLS (`auth.uid()::text = (storage.foldername(name))[1]`).
+
+---
+
 ## 4. Row Level Security (RLS) Strategy
 
 RLS is enabled on **every** table (`ALTER TABLE <table> ENABLE ROW LEVEL SECURITY;`) in `supabase/migrations/001_initial_schema.sql`.
