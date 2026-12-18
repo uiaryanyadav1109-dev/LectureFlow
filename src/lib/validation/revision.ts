@@ -44,9 +44,7 @@ export const studyGoalSchema = z
   })
   .refine(
     (data) =>
-      !data.examDate ||
-      !data.targetCompletionDate ||
-      data.targetCompletionDate <= data.examDate,
+      !data.examDate || !data.targetCompletionDate || data.targetCompletionDate <= data.examDate,
     {
       message: "Target completion date cannot be after the examination date",
       path: ["targetCompletionDate"],

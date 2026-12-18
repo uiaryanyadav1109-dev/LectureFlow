@@ -297,8 +297,8 @@ export default function LandingPage() {
             </CardHeader>
             <CardContent>
               <p className="text-sm text-[#A1A1AA]">
-                Every user-owned PostgreSQL table enforces Supabase RLS so your lectures, notes,
-                and quiz history remain strictly private.
+                Every user-owned PostgreSQL table enforces Supabase RLS so your lectures, notes, and
+                quiz history remain strictly private.
               </p>
             </CardContent>
           </Card>

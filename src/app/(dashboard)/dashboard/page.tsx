@@ -2,7 +2,6 @@ import Link from "next/link";
 import {
   Award,
   BookOpen,
-  Brain,
   CalendarClock,
   CheckSquare,
   Flame,
@@ -277,14 +276,17 @@ export default async function DashboardPage() {
                         Focus Topic: {topicAttention.topic}
                       </span>
                       <Badge
-                        variant={
-                          topicAttention.state === "needs_practice" ? "destructive" : "accent"
-                        }
+                        variant={topicAttention.state === "needs_practice" ? "danger" : "accent"}
                       >
                         {topicAttention.state.replace("_", " ")}
                       </Badge>
                     </div>
-                    <p className="mt-1 text-xs text-[#A1A1AA]">{topicAttention.rationale}</p>
+                    <p className="mt-1 text-xs text-[#A1A1AA]">
+                      {topicAttention.evidenceCount} verified signal(s)
+                      {topicAttention.averageQuizPercent !== null
+                        ? ` · ${topicAttention.averageQuizPercent}% quiz avg`
+                        : ""}
+                    </p>
                   </div>
                 )}
                 <p className="text-xs text-[#A1A1AA]">
@@ -338,7 +340,7 @@ export default async function DashboardPage() {
                         {task.scheduled_date} · {task.recommended_minutes} min
                       </p>
                     </div>
-                    <Badge variant={task.priority === "high" ? "destructive" : "outline"}>
+                    <Badge variant={task.priority === "high" ? "danger" : "outline"}>
                       {task.priority}
                     </Badge>
                   </li>

@@ -20,13 +20,7 @@ import {
 import { toast } from "sonner";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Input } from "@/components/ui/input";
 import { PageHeader } from "@/components/ui/page-header";
@@ -120,16 +114,12 @@ function getTaskActionHref(task: RevisionTaskDto): { href: string; label: string
 }
 
 function priorityBadgeVariant(priority: "high" | "medium" | "low") {
-  if (priority === "high") return "destructive" as const;
+  if (priority === "high") return "danger" as const;
   if (priority === "medium") return "warning" as const;
-  return "secondary" as const;
+  return "outline" as const;
 }
 
-export function RevisionPlannerClient({
-  initialPlan,
-}: {
-  initialPlan: RevisionPlanViewDto;
-}) {
+export function RevisionPlannerClient({ initialPlan }: { initialPlan: RevisionPlanViewDto }) {
   const [plan, setPlan] = useState<RevisionPlanViewDto>(initialPlan);
   const [showGoalForm, setShowGoalForm] = useState(initialPlan.goals.length === 0);
   const [savingGoal, setSavingGoal] = useState(false);
@@ -150,20 +140,14 @@ export function RevisionPlannerClient({
   const [targetCompletionDate, setTargetCompletionDate] = useState(
     activeGoal?.target_completion_date ?? ""
   );
-  const [dailyStudyMinutes, setDailyStudyMinutes] = useState(
-    activeGoal?.daily_study_minutes ?? 60
-  );
+  const [dailyStudyMinutes, setDailyStudyMinutes] = useState(activeGoal?.daily_study_minutes ?? 60);
   const [preferredDays, setPreferredDays] = useState<number[]>(
     activeGoal?.preferred_days ?? [1, 2, 3, 4, 5]
   );
   const [sessionMinutes, setSessionMinutes] = useState(activeGoal?.session_minutes ?? 30);
   const [breakMinutes, setBreakMinutes] = useState(activeGoal?.break_minutes ?? 5);
   const [preferredMethods, setPreferredMethods] = useState<RevisionTaskType[]>(
-    activeGoal?.preferred_methods ?? [
-      "review_notes",
-      "review_flashcards",
-      "attempt_quiz",
-    ]
+    activeGoal?.preferred_methods ?? ["review_notes", "review_flashcards", "attempt_quiz"]
   );
   const [timezone, setTimezone] = useState(activeGoal?.timezone ?? "UTC");
 
@@ -205,9 +189,7 @@ export function RevisionPlannerClient({
     setSavingGoal(true);
     try {
       const detectedTz =
-        timezone === "UTC"
-          ? Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC"
-          : timezone;
+        timezone === "UTC" ? Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC" : timezone;
 
       const res = await fetch("/api/revision/goals", {
         method: "POST",
@@ -347,7 +329,7 @@ export function RevisionPlannerClient({
               <Badge variant={priorityBadgeVariant(task.priority)}>{task.priority}</Badge>
               <Badge variant="outline">{TASK_TYPE_LABELS[task.task_type]}</Badge>
               {task.status !== "pending" && (
-                <Badge variant={task.status === "completed" ? "success" : "secondary"}>
+                <Badge variant={task.status === "completed" ? "success" : "outline"}>
                   {task.status}
                 </Badge>
               )}
@@ -479,10 +461,7 @@ export function RevisionPlannerClient({
               <Settings2 className="h-4 w-4" />
               {showGoalForm ? "Hide Study Goal" : "Study Goal & Preferences"}
             </Button>
-            <Button
-              disabled={generating || !activeGoal}
-              onClick={() => handleGenerateSchedule()}
-            >
+            <Button disabled={generating || !activeGoal} onClick={() => handleGenerateSchedule()}>
               <RefreshCw className={`h-4 w-4 ${generating ? "animate-spin" : ""}`} />
               {generating ? "Generating..." : "Generate Schedule"}
             </Button>
@@ -547,7 +526,9 @@ export function RevisionPlannerClient({
                   : "Passed"}
             </p>
             <p className="text-xs text-[#A1A1AA]">
-              {activeGoal?.exam_date ? `Target: ${activeGoal.exam_date}` : "Set an exam date in goal"}
+              {activeGoal?.exam_date
+                ? `Target: ${activeGoal.exam_date}`
+                : "Set an exam date in goal"}
             </p>
           </CardContent>
         </Card>
@@ -771,9 +752,7 @@ export function RevisionPlannerClient({
           icon={CalendarClock}
           title="No study goal configured yet"
           description="Set your subject, topics, daily study capacity, and optional exam date above to generate a personalized revision schedule."
-          action={
-            <Button onClick={() => setShowGoalForm(true)}>Create Study Goal</Button>
-          }
+          action={<Button onClick={() => setShowGoalForm(true)}>Create Study Goal</Button>}
         />
       ) : (
         <Tabs defaultValue="today" className="space-y-4">

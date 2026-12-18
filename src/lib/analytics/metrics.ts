@@ -41,7 +41,9 @@ export function calculateStudyStreaks(
     return { currentStreak: 0, longestStreak: 0, activeDays: 0 };
   }
 
-  const uniqueDays = [...new Set(activityTimestamps.map((ts) => toLocalDateKey(ts, timeZone)))].sort();
+  const uniqueDays = [
+    ...new Set(activityTimestamps.map((ts) => toLocalDateKey(ts, timeZone))),
+  ].sort();
   if (uniqueDays.length === 0) {
     return { currentStreak: 0, longestStreak: 0, activeDays: 0 };
   }
@@ -83,10 +85,7 @@ export function calculateStudyStreaks(
 }
 
 export type TopicPerformanceState =
-  | "strong_performance"
-  | "improving"
-  | "needs_practice"
-  | "insufficient_data";
+  "strong_performance" | "improving" | "needs_practice" | "insufficient_data";
 
 /**
  * Transparent topic performance evaluation.
@@ -122,13 +121,20 @@ export function evaluateTopicPerformance(params: {
     params.quizPercentages[params.quizPercentages.length - 1] > params.quizPercentages[0]
   ) {
     return {
-      state: averageQuizPercent !== null && averageQuizPercent >= 80 ? "strong_performance" : "improving",
+      state:
+        averageQuizPercent !== null && averageQuizPercent >= 80
+          ? "strong_performance"
+          : "improving",
       averageQuizPercent,
       evidenceCount,
     };
   }
 
-  if (averageQuizPercent !== null && averageQuizPercent >= 80 && params.quizPercentages.length >= 2) {
+  if (
+    averageQuizPercent !== null &&
+    averageQuizPercent >= 80 &&
+    params.quizPercentages.length >= 2
+  ) {
     return { state: "strong_performance", averageQuizPercent, evidenceCount };
   }
 

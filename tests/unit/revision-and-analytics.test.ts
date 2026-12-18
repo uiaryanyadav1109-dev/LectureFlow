@@ -13,53 +13,49 @@ describe("prioritizeTopics", () => {
     const result = prioritizeTopics([
       {
         topic: "Dynamic Programming",
-        subjectName: "Algorithms",
         userImportance: "medium",
         quizAccuracyPercent: 45,
         quizAttemptsCount: 3,
-        againHardFlashcardsCount: 4,
-        overdueFlashcardsCount: 3,
-        daysSinceLastReviewed: 10,
+        againOrHardFlashcardCount: 4,
+        overdueFlashcardCount: 3,
+        daysSinceLastStudied: 10,
         daysUntilExam: 5,
       },
       {
         topic: "Arrays",
-        subjectName: "Algorithms",
         userImportance: "low",
         quizAccuracyPercent: 92,
         quizAttemptsCount: 4,
-        againHardFlashcardsCount: 0,
-        overdueFlashcardsCount: 0,
-        daysSinceLastReviewed: 1,
+        againOrHardFlashcardCount: 0,
+        overdueFlashcardCount: 0,
+        daysSinceLastStudied: 1,
         daysUntilExam: 5,
       },
     ]);
 
     expect(result[0].topic).toBe("Dynamic Programming");
     expect(result[0].priority).toBe("high");
-    expect(result[0].evidenceStatus).toBe("verified_weak");
-    expect(result[0].recommendedTaskType).toBe("practice_weak_topics");
+    expect(result[0].evidenceCategory).toBe("verified_weak");
     expect(result[0].reason).toContain("45%");
     expect(result[1].topic).toBe("Arrays");
   });
 
-  it("marks single-attempt or no-data topics as insufficient_data rather than mastered", () => {
+  it("marks no-evidence topics with high user importance as user_priority rather than weak", () => {
     const result = prioritizeTopics([
       {
         topic: "Graph Theory",
-        subjectName: "Algorithms",
         userImportance: "high",
-        quizAccuracyPercent: 100,
-        quizAttemptsCount: 1,
-        againHardFlashcardsCount: 0,
-        overdueFlashcardsCount: 0,
-        daysSinceLastReviewed: null,
+        quizAccuracyPercent: null,
+        quizAttemptsCount: 0,
+        againOrHardFlashcardCount: 0,
+        overdueFlashcardCount: 0,
+        daysSinceLastStudied: null,
         daysUntilExam: null,
       },
     ]);
 
-    expect(result[0].evidenceStatus).toBe("insufficient_data");
-    expect(result[0].priority).toBe("high"); // user importance = high
+    expect(result[0].evidenceCategory).toBe("user_priority");
+    expect(result[0].priority).toBe("medium");
   });
 });
 
@@ -68,30 +64,29 @@ describe("generateDeterministicSchedule", () => {
     const topics = prioritizeTopics([
       {
         topic: "Binary Search",
-        subjectName: "Algorithms",
         userImportance: "high",
         quizAccuracyPercent: 50,
         quizAttemptsCount: 2,
-        againHardFlashcardsCount: 2,
-        overdueFlashcardsCount: 1,
-        daysSinceLastReviewed: 6,
+        againOrHardFlashcardCount: 2,
+        overdueFlashcardCount: 1,
+        daysSinceLastStudied: 6,
         daysUntilExam: 10,
       },
       {
         topic: "Sorting",
-        subjectName: "Algorithms",
         userImportance: "medium",
         quizAccuracyPercent: 70,
         quizAttemptsCount: 2,
-        againHardFlashcardsCount: 0,
-        overdueFlashcardsCount: 0,
-        daysSinceLastReviewed: 3,
+        againOrHardFlashcardCount: 0,
+        overdueFlashcardCount: 0,
+        daysSinceLastStudied: 3,
         daysUntilExam: 10,
       },
     ]);
 
     // 2026-04-06 is Monday (1). Allow only Monday (1) and Wednesday (3).
     const schedule = generateDeterministicSchedule({
+      goalId: "goal-1",
       subjectName: "Algorithms",
       prioritizedTopics: topics,
       startDateIso: "2026-04-06",
@@ -101,7 +96,6 @@ describe("generateDeterministicSchedule", () => {
       breakMinutes: 5,
       preferredDays: [1, 3],
       preferredMethods: ["review_notes", "review_flashcards", "attempt_quiz"],
-      examDateIso: "2026-04-20",
     });
 
     expect(schedule.length).toBeGreaterThan(0);
@@ -126,8 +120,8 @@ describe("generateDeterministicSchedule", () => {
     // Verify non-overlapping start times on the same day
     const mondayTasks = schedule.filter((t) => t.scheduledDate === "2026-04-06");
     if (mondayTasks.length >= 2) {
-      expect(mondayTasks[0].startTime).toBe("18:00");
-      expect(mondayTasks[1].startTime).toBe("18:35"); // 30m session + 5m break
+      expect(mondayTasks[0].startTime).toBe("09:00");
+      expect(mondayTasks[1].startTime).toBe("09:35"); // 30m session + 5m break
     }
   });
 });

@@ -3,10 +3,7 @@ import type { TutorMessageItem } from "@/components/tutor/ChatMessage";
 import { PageHeader } from "@/components/ui/page-header";
 import { requireUser } from "@/lib/auth/session";
 import { listUserLectures } from "@/services/lectures/lecture.service";
-import {
-  getConversationWithMessages,
-  listConversations,
-} from "@/services/tutor/tutor.service";
+import { getConversationWithMessages, listConversations } from "@/services/tutor/tutor.service";
 
 export default async function TutorPage({
   searchParams,

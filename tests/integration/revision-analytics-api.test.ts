@@ -107,9 +107,7 @@ describe("Phase 9 Revision & Analytics API Security and Validation", () => {
 
   it("returns 409 Conflict when starting a study session while one is already active", async () => {
     mockGetCurrentUser.mockResolvedValue({ id: "user-123" });
-    mockStartStudySession.mockRejectedValue(
-      new ActiveSessionConflictError("An active study session is already running.")
-    );
+    mockStartStudySession.mockRejectedValue(new ActiveSessionConflictError());
 
     const { POST: startSession } = await import("@/app/api/study-sessions/route");
     const res = await startSession(

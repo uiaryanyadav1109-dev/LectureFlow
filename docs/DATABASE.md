@@ -341,7 +341,6 @@ RLS is enabled on **every** table (`ALTER TABLE <table> ENABLE ROW LEVEL SECURIT
 - **Account Deletion:** Deleting a user from `auth.users` cascades to all 13 PostgreSQL tables, and the `/api/account` delete handler invokes `forgetAll(userId)` on Geniffy before removing the auth user.
 - **No Redundant Blobs:** Raw uploaded `.srt`/`.vtt`/`.txt` files are parsed in memory and stored once as normalized `transcript_segments`—we do not store duplicate copies of the raw file text in `lecture_sources` or S3.
 
-
 ---
 
 ## 6. Phase 9 Extensions (`007_revision_and_analytics.sql`)

@@ -1,8 +1,5 @@
 export type EvidenceCategory =
-  | "verified_weak"
-  | "needs_practice"
-  | "insufficient_data"
-  | "user_priority";
+  "verified_weak" | "needs_practice" | "insufficient_data" | "user_priority";
 
 export type TaskPriority = "high" | "medium" | "low";
 

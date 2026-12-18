@@ -92,7 +92,10 @@ export async function endStudySession(
   const endNow = new Date();
   const startMs = new Date(String(session.started_at)).getTime();
   // Server-side duration clamped to [0, 8 hours]
-  const durationSeconds = Math.min(28_800, Math.max(0, Math.round((endNow.getTime() - startMs) / 1000)));
+  const durationSeconds = Math.min(
+    28_800,
+    Math.max(0, Math.round((endNow.getTime() - startMs) / 1000))
+  );
 
   const { data, error } = await supabase
     .from("study_sessions")
@@ -169,10 +172,7 @@ export async function getAnalyticsDashboardData(
     isWithinDateRange(String(r.reviewed_at), range, now)
   );
 
-  const totalStudySeconds = sessions.reduce(
-    (sum, s) => sum + Number(s.duration_seconds ?? 0),
-    0
-  );
+  const totalStudySeconds = sessions.reduce((sum, s) => sum + Number(s.duration_seconds ?? 0), 0);
   const avgQuizScore =
     attempts.length > 0
       ? Math.round(
@@ -194,7 +194,9 @@ export async function getAnalyticsDashboardData(
     ...(sessionsRes.data ?? []).map((s) => String(s.started_at)),
     ...(attemptsRes.data ?? []).map((a) => String(a.completed_at)),
     ...(reviewsRes.data ?? []).map((r) => String(r.reviewed_at)),
-    ...tasks.filter((t) => t.status === "completed" && t.completed_at).map((t) => String(t.completed_at)),
+    ...tasks
+      .filter((t) => t.status === "completed" && t.completed_at)
+      .map((t) => String(t.completed_at)),
   ];
   const streaks = calculateStudyStreaks(allActivityTimestamps, timeZone, now);
 
@@ -202,7 +204,10 @@ export async function getAnalyticsDashboardData(
   const studyByDay = new Map<string, number>();
   for (const s of sessions) {
     const day = toLocalDateKey(String(s.started_at), timeZone);
-    studyByDay.set(day, (studyByDay.get(day) ?? 0) + Math.round(Number(s.duration_seconds ?? 0) / 60));
+    studyByDay.set(
+      day,
+      (studyByDay.get(day) ?? 0) + Math.round(Number(s.duration_seconds ?? 0) / 60)
+    );
   }
   const studyTrend = [...studyByDay.entries()].map(([date, minutes]) => ({ date, minutes }));
 

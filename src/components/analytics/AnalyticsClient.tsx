@@ -16,13 +16,7 @@ import { toast } from "sonner";
 import { AnalyticsCharts } from "@/components/analytics/AnalyticsCharts";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { PageHeader } from "@/components/ui/page-header";
 import type { DateRangeFilter, TopicPerformanceState } from "@/lib/analytics/metrics";
@@ -60,8 +54,8 @@ export interface AnalyticsDashboardDto {
   topicMastery: Array<{
     topic: string;
     state: TopicPerformanceState;
-    averageScore: number | null;
-    rationale: string;
+    averageQuizPercent: number | null;
+    evidenceCount: number;
   }>;
 }
 
@@ -79,17 +73,13 @@ function masteryBadge(state: TopicPerformanceState) {
     case "improving":
       return { label: "Improving", variant: "default" as const };
     case "needs_practice":
-      return { label: "Needs practice", variant: "destructive" as const };
+      return { label: "Needs practice", variant: "danger" as const };
     default:
-      return { label: "Insufficient data", variant: "secondary" as const };
+      return { label: "Insufficient data", variant: "outline" as const };
   }
 }
 
-export function AnalyticsClient({
-  initialData,
-}: {
-  initialData: AnalyticsDashboardDto;
-}) {
+export function AnalyticsClient({ initialData }: { initialData: AnalyticsDashboardDto }) {
   const [data, setData] = useState<AnalyticsDashboardDto>(initialData);
   const [loadingRange, setLoadingRange] = useState(false);
 
@@ -230,9 +220,7 @@ export function AnalyticsClient({
               <Timer className="h-4 w-4 text-[#A3E635]" />
               <CardTitle className="text-base">Study Session Tracker</CardTitle>
             </div>
-            {data.activeSession && (
-              <Badge variant="success">Active · {formattedTimer}</Badge>
-            )}
+            {data.activeSession && <Badge variant="success">Active · {formattedTimer}</Badge>}
           </div>
           <CardDescription>
             Actual study time is recorded from explicit start/end sessions — idle browser time is
@@ -246,9 +234,7 @@ export function AnalyticsClient({
                 <p className="text-[#FAFAFA]">
                   Session Type:{" "}
                   <span className="font-medium capitalize">{data.activeSession.session_type}</span>
-                  {data.activeSession.subject_name
-                    ? ` · ${data.activeSession.subject_name}`
-                    : ""}
+                  {data.activeSession.subject_name ? ` · ${data.activeSession.subject_name}` : ""}
                   {data.activeSession.topic_name ? ` (${data.activeSession.topic_name})` : ""}
                 </p>
                 <Input
@@ -259,10 +245,7 @@ export function AnalyticsClient({
                 />
               </div>
               <div className="flex gap-2">
-                <Button
-                  disabled={sessionBusy}
-                  onClick={() => handleEndSession("completed")}
-                >
+                <Button disabled={sessionBusy} onClick={() => handleEndSession("completed")}>
                   <Square className="h-4 w-4" />
                   End &amp; Save Session
                 </Button>
@@ -294,12 +277,7 @@ export function AnalyticsClient({
                   value={sessionType}
                   onChange={(e) =>
                     setSessionType(
-                      e.target.value as
-                        | "reading"
-                        | "flashcards"
-                        | "quiz"
-                        | "tutor"
-                        | "revision"
+                      e.target.value as "reading" | "flashcards" | "quiz" | "tutor" | "revision"
                     )
                   }
                   className="h-9 rounded-md border border-[#27272A] bg-[#18181B] px-3 text-sm text-[#FAFAFA]"
@@ -394,9 +372,7 @@ export function AnalyticsClient({
         <Card>
           <CardContent className="flex items-center justify-between pt-6">
             <div>
-              <p className="text-xs uppercase tracking-wider text-[#A1A1AA]">
-                Lectures Processed
-              </p>
+              <p className="text-xs uppercase tracking-wider text-[#A1A1AA]">Lectures Processed</p>
               <p className="text-xl font-semibold text-[#FAFAFA]">{m.lecturesProcessed}</p>
             </div>
             <BookOpen className="h-5 w-5 text-[#A1A1AA]" />
@@ -459,11 +435,13 @@ export function AnalyticsClient({
                         <span className="font-medium text-[#FAFAFA]">{item.topic}</span>
                         <Badge variant={badge.variant}>{badge.label}</Badge>
                       </div>
-                      <p className="text-xs text-[#A1A1AA]">{item.rationale}</p>
+                      <p className="text-xs text-[#A1A1AA]">
+                        Based on {item.evidenceCount} verified quiz/flashcard signal(s)
+                      </p>
                     </div>
-                    {item.averageScore !== null && (
+                    {item.averageQuizPercent !== null && (
                       <span className="text-sm font-semibold text-[#FAFAFA]">
-                        {item.averageScore}% avg
+                        {item.averageQuizPercent}% avg
                       </span>
                     )}
                   </div>

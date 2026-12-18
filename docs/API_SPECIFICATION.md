@@ -200,7 +200,6 @@ All endpoints live under `/api/*` in Next.js App Router. Every protected route r
 - **Behavior:** Calls `client.forgetSpace(spaceId)` to erase the user's Geniffy space and clears `learning_goals` in `learner_preferences`.
 - **Response (`200`):** `{ data: { purged: true } }`.
 
-
 ---
 
 ## Phase 9: Revision Planner & Learning Analytics Endpoints

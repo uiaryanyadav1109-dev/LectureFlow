@@ -95,7 +95,6 @@ npm run build        # Build production bundle
 
 _(Note: Live Supabase RLS integration tests in `tests/integration/rls-and-auth.test.ts` run automatically when `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, and `SUPABASE_SERVICE_ROLE_KEY` are set, and skip safely otherwise.)_
 
-
 ---
 
 ## Phase 9 Implementation: Personalized Revision Planner & Learning Analytics

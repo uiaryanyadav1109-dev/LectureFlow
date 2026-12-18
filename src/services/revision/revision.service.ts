@@ -1,10 +1,7 @@
 import "server-only";
 import { toLocalDateKey } from "@/lib/analytics/metrics";
 import { prioritizeTopics, type TopicEvidenceInput } from "@/lib/revision/prioritizer";
-import {
-  generateDeterministicSchedule,
-  type RevisionTaskType,
-} from "@/lib/revision/scheduler";
+import { generateDeterministicSchedule, type RevisionTaskType } from "@/lib/revision/scheduler";
 import { createClient } from "@/lib/supabase/server";
 import { retrievePersonalizedContext } from "@/services/memory/memory-retrieval.service";
 import { writeLearnerMemory } from "@/services/memory/memory-write.service";
@@ -104,11 +101,7 @@ export async function upsertStudyGoal(
   return data as StudyGoalRecord;
 }
 
-export async function generateRevisionPlan(
-  userId: string,
-  goalId: string,
-  daysToSchedule = 7
-) {
+export async function generateRevisionPlan(userId: string, goalId: string, daysToSchedule = 7) {
   const supabase = await createClient();
   const { data: goal } = await supabase
     .from("study_goals")
@@ -122,7 +115,10 @@ export async function generateRevisionPlan(
 
   const [progressRes, cardsRes, reviewsRes] = await Promise.all([
     supabase.from("learning_progress").select("*").eq("user_id", userId),
-    supabase.from("flashcards").select("id, topic_tag, difficulty, next_review_at").eq("user_id", userId),
+    supabase
+      .from("flashcards")
+      .select("id, topic_tag, difficulty, next_review_at")
+      .eq("user_id", userId),
     supabase
       .from("flashcard_reviews")
       .select("flashcard_id, rating")

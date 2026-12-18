@@ -12,13 +12,7 @@ import {
   YAxis,
 } from "recharts";
 import { BarChart3 } from "lucide-react";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { EmptyState } from "@/components/ui/empty-state";
 
 interface AnalyticsChartsProps {
@@ -47,9 +41,7 @@ export function AnalyticsCharts({
       <Card>
         <CardHeader>
           <CardTitle className="text-base">Daily Study Time</CardTitle>
-          <CardDescription>
-            Minutes recorded from completed study sessions.
-          </CardDescription>
+          <CardDescription>Minutes recorded from completed study sessions.</CardDescription>
         </CardHeader>
         <CardContent className="h-64">
           {studyTrend.length === 0 ? (
@@ -75,9 +67,7 @@ export function AnalyticsCharts({
       <Card>
         <CardHeader>
           <CardTitle className="text-base">Quiz Performance Trend</CardTitle>
-          <CardDescription>
-            Scores from submitted quiz attempts over time.
-          </CardDescription>
+          <CardDescription>Scores from submitted quiz attempts over time.</CardDescription>
         </CardHeader>
         <CardContent className="h-64">
           {quizTrend.length === 0 ? (
@@ -110,9 +100,7 @@ export function AnalyticsCharts({
       <Card>
         <CardHeader>
           <CardTitle className="text-base">Flashcard Recall Distribution</CardTitle>
-          <CardDescription>
-            Self-rated recall breakdown across reviewed cards.
-          </CardDescription>
+          <CardDescription>Self-rated recall breakdown across reviewed cards.</CardDescription>
         </CardHeader>
         <CardContent className="h-64">
           {!hasFlashcardData ? (

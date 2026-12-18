@@ -3,10 +3,7 @@ import { getCurrentUser } from "@/lib/auth/session";
 import { updateRevisionTaskSchema } from "@/lib/validation/revision";
 import { updateRevisionTask } from "@/services/revision/revision.service";
 
-export async function PATCH(
-  request: Request,
-  context: { params: Promise<{ taskId: string }> }
-) {
+export async function PATCH(request: Request, context: { params: Promise<{ taskId: string }> }) {
   const user = await getCurrentUser();
   if (!user) {
     return NextResponse.json(
