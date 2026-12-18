@@ -16,8 +16,8 @@ import {
   MessageSquare,
   PlusCircle,
   Settings,
-  Sparkles,
 } from "lucide-react";
+import { BrandLogo } from "@/components/brand/brand-logo";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -177,12 +177,9 @@ export function DashboardShell({
 
       {/* Desktop Sidebar */}
       <aside className="hidden w-64 shrink-0 flex-col border-r border-[#27272A] bg-[#111114] lg:flex">
-        <div className="flex h-16 items-center gap-2.5 px-5">
-          <Link href="/" className="flex items-center gap-2.5">
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#A3E635] text-[#09090B]">
-              <Sparkles className="h-4 w-4" />
-            </span>
-            <span className="text-base font-semibold tracking-tight">LectureFlow</span>
+        <div className="flex h-16 items-center px-5">
+          <Link href="/" className="flex items-center">
+            <BrandLogo size="md" />
           </Link>
         </div>
         <Separator />
@@ -207,11 +204,8 @@ export function DashboardShell({
                 </Button>
               </SheetTrigger>
               <SheetContent side="left" className="flex flex-col p-0">
-                <div className="flex h-16 items-center gap-2.5 px-5">
-                  <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#A3E635] text-[#09090B]">
-                    <Sparkles className="h-4 w-4" />
-                  </span>
-                  <span className="text-base font-semibold">LectureFlow</span>
+                <div className="flex h-16 items-center px-5">
+                  <BrandLogo size="md" />
                 </div>
                 <Separator />
                 <SidebarNav pathname={pathname} onNavigate={() => setMobileOpen(false)} />
@@ -241,7 +235,7 @@ export function DashboardShell({
           </div>
         </header>
 
-        <main id="main-workspace" className="flex-1 p-4 sm:p-6 lg:p-8">
+        <main key={pathname} id="main-workspace" className="animate-lf-page flex-1 p-4 sm:p-6 lg:p-8">
           {children}
         </main>
       </div>

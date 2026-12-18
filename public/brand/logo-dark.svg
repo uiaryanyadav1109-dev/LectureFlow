@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 236 64" fill="none" role="img" aria-label="LectureFlow">
+  <rect width="64" height="64" rx="14" fill="#09090B"/>
+  <path d="M17 24C19.5 14.5 29 10.5 40 13.5" stroke="#A3E635" stroke-width="2.75" stroke-linecap="round" opacity="0.9"/>
+  <path d="M21 17V47H43" stroke="#FAFAFA" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M31 23L45 31L31 39V23Z" fill="#A3E635"/>
+  <text x="80" y="41" fill="#09090B" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="28" font-weight="700" letter-spacing="-0.6">Lecture<tspan fill="#65A30D">Flow</tspan></text>
+</svg>

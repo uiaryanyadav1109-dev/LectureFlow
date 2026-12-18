@@ -272,24 +272,46 @@ export function FlashcardStudyClient({
               </div>
               <Progress value={((index + 1) / filteredCards.length) * 100} />
 
-              <Card
+              <button
+                type="button"
+                aria-pressed={flipped}
+                aria-label={flipped ? "Show question side" : "Reveal answer side"}
                 onClick={() => setFlipped((f) => !f)}
-                className="min-h-[240px] cursor-pointer transition hover:border-[#A3E635]/50"
+                className="lf-perspective block w-full cursor-pointer text-left focus-visible:outline-none"
               >
-                <CardContent className="flex min-h-[240px] flex-col items-center justify-center p-8 text-center">
-                  <div className="mb-3 flex gap-2">
-                    <Badge variant="accent">{currentCard.topic_tag}</Badge>
-                    <Badge variant="outline">{currentCard.difficulty}</Badge>
-                  </div>
-                  <p className="text-lg font-medium text-[#FAFAFA]">
-                    {flipped ? currentCard.back : currentCard.front}
-                  </p>
-                  <span className="mt-4 flex items-center gap-1.5 text-xs text-[#A1A1AA]">
-                    <RotateCw className="h-3.5 w-3.5" />
-                    {flipped ? "Answer" : "Click or press Space to reveal answer"}
-                  </span>
-                </CardContent>
-              </Card>
+                <div
+                  data-flipped={flipped ? "true" : "false"}
+                  className="lf-flip-card min-h-[240px] w-full"
+                >
+                  <Card className="lf-flip-face absolute inset-0 flex min-h-[240px] flex-col items-center justify-center border-[#27272A] transition-colors hover:border-[#A3E635]/50">
+                    <CardContent className="flex flex-col items-center justify-center p-8 text-center">
+                      <div className="mb-3 flex gap-2">
+                        <Badge variant="accent">{currentCard.topic_tag}</Badge>
+                        <Badge variant="outline">{currentCard.difficulty}</Badge>
+                      </div>
+                      <p className="text-lg font-medium text-[#FAFAFA]">{currentCard.front}</p>
+                      <span className="mt-4 flex items-center gap-1.5 text-xs text-[#A1A1AA]">
+                        <RotateCw className="h-3.5 w-3.5" />
+                        Click or press Space to reveal answer
+                      </span>
+                    </CardContent>
+                  </Card>
+
+                  <Card className="lf-flip-face lf-flip-back absolute inset-0 flex min-h-[240px] flex-col items-center justify-center border-[#A3E635]/40 bg-[#18181B]">
+                    <CardContent className="flex flex-col items-center justify-center p-8 text-center">
+                      <div className="mb-3 flex gap-2">
+                        <Badge variant="accent">{currentCard.topic_tag}</Badge>
+                        <Badge variant="success">Answer</Badge>
+                      </div>
+                      <p className="text-lg font-medium text-[#FAFAFA]">{currentCard.back}</p>
+                      <span className="mt-4 flex items-center gap-1.5 text-xs text-[#A1A1AA]">
+                        <RotateCw className="h-3.5 w-3.5" />
+                        Click or press Space to flip back
+                      </span>
+                    </CardContent>
+                  </Card>
+                </div>
+              </button>
 
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="flex gap-2">

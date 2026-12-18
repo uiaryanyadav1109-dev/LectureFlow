@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Sparkles } from "lucide-react";
+import { BrandLogo } from "@/components/brand/brand-logo";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 
 interface AuthCardProps {
@@ -14,11 +14,8 @@ export function AuthCard({ title, description, children, footer }: AuthCardProps
     <div className="flex min-h-screen items-center justify-center bg-[#09090B] px-4 py-12">
       <div className="w-full max-w-md space-y-6">
         <div className="flex justify-center">
-          <Link href="/" className="flex items-center gap-2.5">
-            <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#A3E635] text-[#09090B]">
-              <Sparkles className="h-4 w-4" />
-            </span>
-            <span className="text-lg font-semibold tracking-tight text-[#FAFAFA]">LectureFlow</span>
+          <Link href="/" className="flex items-center">
+            <BrandLogo size="lg" />
           </Link>
         </div>
 

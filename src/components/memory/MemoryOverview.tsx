@@ -103,7 +103,13 @@ export function MemoryOverview({ initialData }: { initialData: MemoryOverviewDat
               placeholder="Search memories..."
               aria-label="Search memories"
             />
-            <Button type="submit" variant="secondary" size="icon" disabled={searching}>
+            <Button
+              type="submit"
+              variant="secondary"
+              size="icon"
+              disabled={searching}
+              aria-label="Search memories"
+            >
               <Search className="h-4 w-4" />
             </Button>
           </form>

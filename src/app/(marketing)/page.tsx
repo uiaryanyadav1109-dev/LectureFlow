@@ -17,6 +17,7 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { ScrollReveal } from "@/components/ui/scroll-reveal";
 
 const WORKFLOW_STEPS = [
   {
@@ -104,7 +105,7 @@ export default function LandingPage() {
   return (
     <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
       {/* Hero */}
-      <section className="mx-auto max-w-3xl text-center">
+      <section className="animate-lf-hero mx-auto max-w-3xl text-center">
         <Badge variant="accent" className="mb-6 px-3 py-1">
           Geniffy Persistent Learner Memory
         </Badge>
@@ -129,7 +130,8 @@ export default function LandingPage() {
       </section>
 
       {/* Workspace Preview */}
-      <section aria-label="Workspace Preview" className="mt-16">
+      <ScrollReveal>
+        <section aria-label="Workspace Preview" className="mt-16">
         <div className="overflow-hidden rounded-2xl border border-[#27272A] bg-[#111114] shadow-2xl">
           <div className="flex items-center justify-between border-b border-[#27272A] bg-[#18181B]/60 px-4 py-3">
             <div className="flex items-center gap-2">
@@ -183,10 +185,12 @@ export default function LandingPage() {
             </div>
           </div>
         </div>
-      </section>
+        </section>
+      </ScrollReveal>
 
       {/* How It Works */}
-      <section id="how-it-works" className="mt-24 scroll-mt-24">
+      <ScrollReveal>
+        <section id="how-it-works" className="mt-24 scroll-mt-24">
         <div className="mb-10 text-center">
           <h2 className="text-2xl font-bold tracking-tight text-[#FAFAFA] sm:text-3xl">
             How LectureFlow works
@@ -216,10 +220,12 @@ export default function LandingPage() {
             );
           })}
         </div>
-      </section>
+        </section>
+      </ScrollReveal>
 
       {/* Main Learning Capabilities */}
-      <section id="capabilities" className="mt-24 scroll-mt-24">
+      <ScrollReveal>
+        <section id="capabilities" className="mt-24 scroll-mt-24">
         <div className="mb-10 text-center">
           <h2 className="text-2xl font-bold tracking-tight text-[#FAFAFA] sm:text-3xl">
             Complete study workspace
@@ -246,13 +252,15 @@ export default function LandingPage() {
             );
           })}
         </div>
-      </section>
+        </section>
+      </ScrollReveal>
 
       {/* Geniffy-Powered Personalized Learning */}
-      <section
-        id="geniffy-memory"
-        className="mt-24 scroll-mt-24 rounded-2xl border border-[#27272A] bg-gradient-to-b from-[#18181B]/70 to-[#111114] p-8 sm:p-12"
-      >
+      <ScrollReveal>
+        <section
+          id="geniffy-memory"
+          className="mt-24 scroll-mt-24 rounded-2xl border border-[#27272A] bg-gradient-to-b from-[#18181B]/70 to-[#111114] p-8 sm:p-12"
+        >
         <div className="grid items-center gap-8 md:grid-cols-2">
           <div>
             <Badge variant="accent" className="mb-4">
@@ -277,10 +285,12 @@ export default function LandingPage() {
             </div>
           </div>
         </div>
-      </section>
+        </section>
+      </ScrollReveal>
 
       {/* Privacy & Security */}
-      <section id="security" className="mt-24 scroll-mt-24">
+      <ScrollReveal>
+        <section id="security" className="mt-24 scroll-mt-24">
         <div className="mb-10 text-center">
           <h2 className="text-2xl font-bold tracking-tight text-[#FAFAFA] sm:text-3xl">
             Privacy and security by design
@@ -327,10 +337,12 @@ export default function LandingPage() {
             </CardContent>
           </Card>
         </div>
-      </section>
+        </section>
+      </ScrollReveal>
 
       {/* FAQ */}
-      <section id="faq" className="mx-auto mt-24 max-w-3xl scroll-mt-24">
+      <ScrollReveal>
+        <section id="faq" className="mx-auto mt-24 max-w-3xl scroll-mt-24">
         <div className="mb-8 text-center">
           <h2 className="text-2xl font-bold tracking-tight text-[#FAFAFA] sm:text-3xl">
             Frequently asked questions
@@ -350,10 +362,12 @@ export default function LandingPage() {
             </details>
           ))}
         </div>
-      </section>
+        </section>
+      </ScrollReveal>
 
       {/* Final Call to Action */}
-      <section className="mt-24 text-center">
+      <ScrollReveal>
+        <section className="mt-24 text-center">
         <h2 className="text-2xl font-bold tracking-tight text-[#FAFAFA] sm:text-3xl">
           Ready to build lasting retention?
         </h2>
@@ -371,7 +385,8 @@ export default function LandingPage() {
             <Link href="/dashboard">Open Dashboard</Link>
           </Button>
         </div>
-      </section>
+        </section>
+      </ScrollReveal>
     </div>
   );
 }

@@ -277,7 +277,7 @@ export function TutorChat({
                 type="button"
                 aria-label={`Delete ${c.title}`}
                 onClick={() => handleDeleteConversation(c.id)}
-                className="ml-1 opacity-0 transition group-hover:opacity-100 hover:text-[#EF4444]"
+                className="ml-1 opacity-70 transition focus-visible:opacity-100 hover:text-[#EF4444] lg:opacity-0 lg:group-hover:opacity-100"
               >
                 <Trash2 className="h-3.5 w-3.5" />
               </button>

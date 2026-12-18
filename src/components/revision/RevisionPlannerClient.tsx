@@ -645,6 +645,7 @@ export function RevisionPlannerClient({ initialPlan }: { initialPlan: RevisionPl
                           type="button"
                           variant="ghost"
                           size="sm"
+                          aria-label={`Remove topic ${topic.name || index + 1}`}
                           onClick={() =>
                             setTopics((prev) => prev.filter((_, idx) => idx !== index))
                           }

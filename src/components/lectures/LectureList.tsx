@@ -8,6 +8,14 @@ import { toast } from "sonner";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Input } from "@/components/ui/input";
 import type { Lecture } from "@/types/database";
@@ -15,6 +23,7 @@ import type { Lecture } from "@/types/database";
 export function LectureList({ initialLectures }: { initialLectures: Lecture[] }) {
   const router = useRouter();
   const [lectures, setLectures] = React.useState<Lecture[]>(initialLectures);
+  const [confirmDeleteLecture, setConfirmDeleteLecture] = React.useState<Lecture | null>(null);
   const [deletingId, setDeletingId] = React.useState<string | null>(null);
   const [search, setSearch] = React.useState("");
   const [sourceFilter, setSourceFilter] = React.useState("all");
@@ -51,6 +60,7 @@ export function LectureList({ initialLectures }: { initialLectures: Lecture[] })
         return;
       }
       setLectures((prev) => prev.filter((l) => l.id !== id));
+      setConfirmDeleteLecture(null);
       toast.success("Lecture deleted");
       router.refresh();
     } finally {
@@ -173,7 +183,7 @@ export function LectureList({ initialLectures }: { initialLectures: Lecture[] })
                     variant="ghost"
                     size="sm"
                     aria-label={`Delete ${lec.title}`}
-                    onClick={() => handleDelete(lec.id)}
+                    onClick={() => setConfirmDeleteLecture(lec)}
                     disabled={deletingId === lec.id}
                     className="text-[#A1A1AA] hover:text-[#EF4444]"
                   >
@@ -185,6 +195,43 @@ export function LectureList({ initialLectures }: { initialLectures: Lecture[] })
           ))}
         </div>
       )}
+
+      <Dialog
+        open={confirmDeleteLecture !== null}
+        onOpenChange={(open) => {
+          if (!open) setConfirmDeleteLecture(null);
+        }}
+      >
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Delete Lecture</DialogTitle>
+            <DialogDescription>
+              Are you sure you want to delete &ldquo;{confirmDeleteLecture?.title}&rdquo;? This will
+              permanently remove the lecture, its transcript segments, and generated study materials.
+            </DialogDescription>
+          </DialogHeader>
+          <DialogFooter>
+            <Button
+              variant="outline"
+              onClick={() => setConfirmDeleteLecture(null)}
+              disabled={deletingId !== null}
+            >
+              Cancel
+            </Button>
+            <Button
+              variant="destructive"
+              disabled={!confirmDeleteLecture || deletingId !== null}
+              onClick={() => {
+                if (confirmDeleteLecture) {
+                  void handleDelete(confirmDeleteLecture.id);
+                }
+              }}
+            >
+              {deletingId ? "Deleting..." : "Delete Lecture"}
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }

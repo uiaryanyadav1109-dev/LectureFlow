@@ -2,7 +2,8 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { Menu, Sparkles } from "lucide-react";
+import { Menu } from "lucide-react";
+import { BrandLogo } from "@/components/brand/brand-logo";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { marketingNavItems } from "@/config/navigation";
@@ -13,11 +14,8 @@ export function MarketingHeader() {
   return (
     <header className="sticky top-0 z-40 border-b border-[#27272A] bg-[#09090B]/85 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
-        <Link href="/" className="flex items-center gap-2.5">
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#A3E635] text-[#09090B]">
-            <Sparkles className="h-4 w-4" />
-          </span>
-          <span className="text-base font-semibold tracking-tight text-[#FAFAFA]">LectureFlow</span>
+        <Link href="/" className="flex items-center">
+          <BrandLogo size="md" />
         </Link>
 
         <nav className="hidden items-center gap-6 md:flex" aria-label="Primary Navigation">

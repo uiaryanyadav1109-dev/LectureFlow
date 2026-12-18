@@ -12,6 +12,8 @@
   --success: #22c55e;
   --warning: #f59e0b;
   --danger: #ef4444;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-fast: cubic-bezier(0.4, 0, 1, 1);
 }
 
 @theme inline {
@@ -44,6 +46,143 @@ textarea:focus-visible,
 input:focus-visible {
   outline: 2px solid rgba(163, 230, 53, 0.7);
   outline-offset: 2px;
+}
+
+/* GPU-composited motion keyframes */
+@keyframes lf-page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes lf-hero-enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes lf-overlay-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes lf-overlay-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes lf-dialog-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -48%) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+@keyframes lf-dialog-out {
+  from {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translate(-50%, -48%) scale(0.97);
+  }
+}
+
+@keyframes lf-sheet-left-in {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes lf-sheet-right-in {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.animate-lf-page {
+  animation: lf-page-enter 240ms var(--ease-out-expo) both;
+}
+
+.animate-lf-hero {
+  animation: lf-hero-enter 420ms var(--ease-out-expo) both;
+}
+
+.lf-overlay[data-state="open"] {
+  animation: lf-overlay-in 200ms var(--ease-out-expo) forwards;
+}
+
+.lf-overlay[data-state="closed"] {
+  animation: lf-overlay-out 160ms var(--ease-in-fast) forwards;
+}
+
+.lf-dialog[data-state="open"] {
+  animation: lf-dialog-in 220ms var(--ease-out-expo) forwards;
+}
+
+.lf-dialog[data-state="closed"] {
+  animation: lf-dialog-out 160ms var(--ease-in-fast) forwards;
+}
+
+.lf-sheet-left[data-state="open"] {
+  animation: lf-sheet-left-in 240ms var(--ease-out-expo) forwards;
+}
+
+.lf-sheet-right[data-state="open"] {
+  animation: lf-sheet-right-in 240ms var(--ease-out-expo) forwards;
+}
+
+/* 3D Flashcard Flip */
+.lf-perspective {
+  perspective: 1100px;
+}
+
+.lf-flip-card {
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 360ms var(--ease-out-expo);
+}
+
+.lf-flip-card[data-flipped="true"] {
+  transform: rotateY(180deg);
+}
+
+.lf-flip-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.lf-flip-back {
+  transform: rotateY(180deg);
 }
 
 @media (prefers-reduced-motion: reduce) {

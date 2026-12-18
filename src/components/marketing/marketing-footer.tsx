@@ -1,14 +1,13 @@
 import Link from "next/link";
-import { Sparkles } from "lucide-react";
+import { BrandLogo } from "@/components/brand/brand-logo";
 
 export function MarketingFooter() {
   return (
     <footer className="border-t border-[#27272A] bg-[#09090B]">
       <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 px-4 py-10 sm:flex-row sm:items-center sm:px-6">
-        <div className="flex items-center gap-2 text-sm text-[#A1A1AA]">
-          <Sparkles className="h-4 w-4 shrink-0 text-[#A3E635]" />
-          <span className="font-medium text-[#FAFAFA]">LectureFlow</span>
-          <span>— Turn lectures into lasting knowledge.</span>
+        <div className="flex items-center gap-2.5 text-sm text-[#A1A1AA]">
+          <BrandLogo size="sm" />
+          <span className="hidden sm:inline">— Turn lectures into lasting knowledge.</span>
         </div>
         <nav
           aria-label="Footer Navigation"
