@@ -7,10 +7,14 @@ export const QuizQuestionGenSchema = z.object({
   options: z
     .array(z.string())
     .nullable()
-    .describe("4 options for mcq/multi_select, ['True','False'] for true_false, null for short_answer/conceptual"),
+    .describe(
+      "4 options for mcq/multi_select, ['True','False'] for true_false, null for short_answer/conceptual"
+    ),
   correctAnswer: z
     .string()
-    .describe("Exact option text for mcq/true_false, comma-joined for multi_select, or model answer"),
+    .describe(
+      "Exact option text for mcq/true_false, comma-joined for multi_select, or model answer"
+    ),
   correctAnswers: z
     .array(z.string())
     .nullable()

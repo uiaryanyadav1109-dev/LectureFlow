@@ -40,20 +40,23 @@ export interface FlashcardRecord {
 export function FlashcardStudyClient({
   deck,
   initialCards,
+  serverNowMs,
 }: {
   deck: { id: string; title: string };
   initialCards: FlashcardRecord[];
+  serverNowMs: number;
 }) {
   const router = useRouter();
   const [cards, setCards] = React.useState<FlashcardRecord[]>(initialCards);
   const [studyMode, setStudyMode] = React.useState<"all" | "unseen" | "due" | "hard">("all");
   const [index, setIndex] = React.useState(0);
   const [flipped, setFlipped] = React.useState(false);
+  const startedAtRef = React.useRef<number | null>(null);
   const [sessionStats, setSessionStats] = React.useState({
     studied: 0,
     easy: 0,
     needsPractice: 0,
-    startedAt: Date.now(),
+    elapsedSeconds: 0,
   });
   const [sessionDone, setSessionDone] = React.useState(false);
 
@@ -63,15 +66,14 @@ export function FlashcardStudyClient({
   const [topicTag, setTopicTag] = React.useState("General");
 
   const filteredCards = React.useMemo(() => {
-    const now = Date.now();
     return cards.filter((c) => {
       if (studyMode === "unseen") return c.mastery_status === "unseen";
       if (studyMode === "due")
-        return !c.next_review_at || new Date(c.next_review_at).getTime() <= now;
+        return !c.next_review_at || new Date(c.next_review_at).getTime() <= serverNowMs;
       if (studyMode === "hard") return c.difficulty === "hard";
       return true;
     });
-  }, [cards, studyMode]);
+  }, [cards, studyMode, serverNowMs]);
 
   const currentCard = filteredCards[index] ?? null;
 
@@ -102,6 +104,9 @@ export function FlashcardStudyClient({
 
   async function handleRate(rating: ReviewRating) {
     if (!currentCard) return;
+    if (startedAtRef.current === null) {
+      startedAtRef.current = Date.now();
+    }
     const res = await fetch(`/api/flashcards/${currentCard.id}/review`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -115,11 +120,15 @@ export function FlashcardStudyClient({
 
     const updated = payload.data.card as FlashcardRecord;
     setCards((prev) => prev.map((c) => (c.id === updated.id ? updated : c)));
+    const elapsedSeconds = Math.max(
+      1,
+      Math.round((Date.now() - (startedAtRef.current ?? Date.now())) / 1000)
+    );
     setSessionStats((prev) => ({
-      ...prev,
       studied: prev.studied + 1,
       easy: prev.easy + (rating === "easy" ? 1 : 0),
       needsPractice: prev.needsPractice + (rating === "again" || rating === "hard" ? 1 : 0),
+      elapsedSeconds,
     }));
 
     if (index + 1 >= filteredCards.length) {
@@ -239,7 +248,7 @@ export function FlashcardStudyClient({
               <p className="text-[#22C55E]">Rated Easy: {sessionStats.easy}</p>
               <p className="text-[#F59E0B]">Needing more practice: {sessionStats.needsPractice}</p>
               <p className="text-[#A1A1AA]">
-                Time spent: {Math.max(1, Math.round((Date.now() - sessionStats.startedAt) / 1000))}s
+                Time spent: {Math.max(1, sessionStats.elapsedSeconds)}s
               </p>
               <Button
                 onClick={() => {

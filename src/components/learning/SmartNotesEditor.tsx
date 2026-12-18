@@ -110,15 +110,11 @@ export function SmartNotesEditor({
   }
 
   function toggleBookmark(idx: number) {
-    setBookmarks((prev) =>
-      prev.includes(idx) ? prev.filter((i) => i !== idx) : [...prev, idx]
-    );
+    setBookmarks((prev) => (prev.includes(idx) ? prev.filter((i) => i !== idx) : [...prev, idx]));
   }
 
   function toggleCompleted(idx: number) {
-    setCompleted((prev) =>
-      prev.includes(idx) ? prev.filter((i) => i !== idx) : [...prev, idx]
-    );
+    setCompleted((prev) => (prev.includes(idx) ? prev.filter((i) => i !== idx) : [...prev, idx]));
   }
 
   function updateTopicExplanation(idx: number, val: string) {
@@ -157,10 +153,7 @@ export function SmartNotesEditor({
     .map((t, idx) => ({ topic: t, idx }))
     .filter(({ topic }) => {
       if (!q) return true;
-      return (
-        topic.title.toLowerCase().includes(q) ||
-        topic.explanation.toLowerCase().includes(q)
-      );
+      return topic.title.toLowerCase().includes(q) || topic.explanation.toLowerCase().includes(q);
     });
 
   return (
@@ -247,7 +240,11 @@ export function SmartNotesEditor({
                 </CardTitle>
                 <div className="flex items-center gap-1.5">
                   {topic.sourceReferences.map((ref) => (
-                    <Badge key={ref.segmentIndex} variant="outline" className="font-mono text-[11px]">
+                    <Badge
+                      key={ref.segmentIndex}
+                      variant="outline"
+                      className="font-mono text-[11px]"
+                    >
                       {ref.timestampSeconds !== null
                         ? formatTimestamp(ref.timestampSeconds)
                         : `seg:${ref.segmentIndex}`}
@@ -259,9 +256,7 @@ export function SmartNotesEditor({
                     onClick={() => toggleBookmark(idx)}
                     aria-label="Bookmark topic"
                   >
-                    <Bookmark
-                      className={`h-3.5 w-3.5 ${isBookmarked ? "text-[#A3E635]" : ""}`}
-                    />
+                    <Bookmark className={`h-3.5 w-3.5 ${isBookmarked ? "text-[#A3E635]" : ""}`} />
                   </Button>
                   <Button
                     size="sm"
@@ -269,9 +264,7 @@ export function SmartNotesEditor({
                     onClick={() => toggleCompleted(idx)}
                     aria-label="Mark topic completed"
                   >
-                    <CheckCircle2
-                      className={`h-3.5 w-3.5 ${isDone ? "text-[#22C55E]" : ""}`}
-                    />
+                    <CheckCircle2 className={`h-3.5 w-3.5 ${isDone ? "text-[#22C55E]" : ""}`} />
                   </Button>
                 </div>
               </div>

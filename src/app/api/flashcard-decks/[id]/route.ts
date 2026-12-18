@@ -1,21 +1,14 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { getCurrentUser } from "@/lib/auth/session";
-import {
-  deleteDeck,
-  getDeckWithCards,
-  updateDeck,
-} from "@/services/learning/flashcards.service";
+import { deleteDeck, getDeckWithCards, updateDeck } from "@/services/learning/flashcards.service";
 
 const updateDeckSchema = z.object({
   title: z.string().trim().min(2).max(140).optional(),
   description: z.string().trim().max(400).optional(),
 });
 
-export async function GET(
-  _request: Request,
-  { params }: { params: Promise<{ id: string }> }
-) {
+export async function GET(_request: Request, { params }: { params: Promise<{ id: string }> }) {
   const user = await getCurrentUser();
   if (!user) {
     return NextResponse.json(
@@ -36,10 +29,7 @@ export async function GET(
   return NextResponse.json({ data: result });
 }
 
-export async function PATCH(
-  request: Request,
-  { params }: { params: Promise<{ id: string }> }
-) {
+export async function PATCH(request: Request, { params }: { params: Promise<{ id: string }> }) {
   const user = await getCurrentUser();
   if (!user) {
     return NextResponse.json(
@@ -69,10 +59,7 @@ export async function PATCH(
   return NextResponse.json({ data: { deck } });
 }
 
-export async function DELETE(
-  _request: Request,
-  { params }: { params: Promise<{ id: string }> }
-) {
+export async function DELETE(_request: Request, { params }: { params: Promise<{ id: string }> }) {
   const user = await getCurrentUser();
   if (!user) {
     return NextResponse.json(

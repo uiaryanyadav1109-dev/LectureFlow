@@ -7,11 +7,7 @@ import { PageHeader } from "@/components/ui/page-header";
 import { requireUser } from "@/lib/auth/session";
 import { getQuizForTaking } from "@/services/learning/quizzes.service";
 
-export default async function QuizTakePage({
-  params,
-}: {
-  params: Promise<{ id: string }>;
-}) {
+export default async function QuizTakePage({ params }: { params: Promise<{ id: string }> }) {
   const user = await requireUser();
   const { id } = await params;
   const data = await getQuizForTaking(user.id, id);
@@ -32,10 +28,7 @@ export default async function QuizTakePage({
         ]}
       />
 
-      <QuizRunnerClient
-        quiz={data.quiz}
-        questions={data.questions as QuizQuestionPublic[]}
-      />
+      <QuizRunnerClient quiz={data.quiz} questions={data.questions as QuizQuestionPublic[]} />
 
       {data.attempts.filter((a) => a.status === "submitted").length > 0 && (
         <Card>

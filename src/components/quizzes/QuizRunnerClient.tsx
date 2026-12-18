@@ -75,11 +75,17 @@ export function QuizRunnerClient({
 
   React.useEffect(() => {
     if (!attemptId || secondsLeft === null) return;
-    if (secondsLeft <= 0) {
-      void handleSubmit();
-      return;
-    }
-    const t = setInterval(() => setSecondsLeft((s) => (s !== null ? s - 1 : null)), 1000);
+    const t = setInterval(() => {
+      setSecondsLeft((s) => {
+        if (s === null) return null;
+        if (s <= 1) {
+          clearInterval(t);
+          void handleSubmit();
+          return 0;
+        }
+        return s - 1;
+      });
+    }, 1000);
     return () => clearInterval(t);
   }, [attemptId, secondsLeft, handleSubmit]);
 
@@ -138,7 +144,9 @@ export function QuizRunnerClient({
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap gap-1.5">
           {questions.map((item, idx) => {
-            const hasAns = Boolean(answers[item.id]) && (!Array.isArray(answers[item.id]) || (answers[item.id] as string[]).length > 0);
+            const hasAns =
+              Boolean(answers[item.id]) &&
+              (!Array.isArray(answers[item.id]) || (answers[item.id] as string[]).length > 0);
             const isFlagged = flagged.includes(item.id);
             return (
               <button
@@ -181,9 +189,7 @@ export function QuizRunnerClient({
               size="sm"
               variant={flagged.includes(q.id) ? "secondary" : "ghost"}
               onClick={() =>
-                setFlagged((f) =>
-                  f.includes(q.id) ? f.filter((id) => id !== q.id) : [...f, q.id]
-                )
+                setFlagged((f) => (f.includes(q.id) ? f.filter((id) => id !== q.id) : [...f, q.id]))
               }
             >
               <Flag className="h-3.5 w-3.5" />

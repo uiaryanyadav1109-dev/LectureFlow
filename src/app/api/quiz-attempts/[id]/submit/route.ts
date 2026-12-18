@@ -16,10 +16,7 @@ const submitAttemptSchema = z.object({
   flaggedQuestions: z.array(z.string().uuid()).optional(),
 });
 
-export async function POST(
-  request: Request,
-  { params }: { params: Promise<{ id: string }> }
-) {
+export async function POST(request: Request, { params }: { params: Promise<{ id: string }> }) {
   const user = await getCurrentUser();
   if (!user) {
     return NextResponse.json(

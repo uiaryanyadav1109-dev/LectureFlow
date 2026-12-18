@@ -33,9 +33,7 @@ export function evaluateObjectiveQuestion(
         .map((s) => s.trim().toLowerCase())
         .filter(Boolean)
     );
-    const actualList = Array.isArray(userAnswer)
-      ? userAnswer
-      : String(userAnswer).split(",");
+    const actualList = Array.isArray(userAnswer) ? userAnswer : String(userAnswer).split(",");
     const actual = new Set(actualList.map((s) => s.trim().toLowerCase()).filter(Boolean));
     const isCorrect =
       expected.size > 0 &&
@@ -248,7 +246,9 @@ export async function submitQuizAttempt(
           feedback = aiRes.data.feedback;
         } catch {
           aiAssisted = false;
-          isCorrect = textAnswer.toLowerCase().includes(q.correct_answer.toLowerCase().slice(0, 20));
+          isCorrect = textAnswer
+            .toLowerCase()
+            .includes(q.correct_answer.toLowerCase().slice(0, 20));
           qEarned = isCorrect ? q.marks : 0;
         }
       } else {
@@ -307,7 +307,9 @@ export async function submitQuizAttempt(
   let geniffySynced = false;
   try {
     const summaryText = `Verified quiz attempt (${scorePercent}%, ${earnedMarks}/${totalMarks} marks).${
-      weakTopics.length > 0 ? ` Weak topics: ${weakTopics.join(", ")}.` : " All tested topics >= 60%."
+      weakTopics.length > 0
+        ? ` Weak topics: ${weakTopics.join(", ")}.`
+        : " All tested topics >= 60%."
     }`;
     const memRes = await writeLearnerMemory(userId, {
       category: "topic_progress",

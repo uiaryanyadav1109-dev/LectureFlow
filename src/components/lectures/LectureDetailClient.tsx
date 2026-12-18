@@ -73,9 +73,9 @@ export function LectureDetailClient({
   const [deleteOpen, setDeleteOpen] = React.useState(false);
   const [deleting, setDeleting] = React.useState(false);
   const [activeSegId, setActiveSegId] = React.useState<string | null>(null);
-  const [generatingPractice, setGeneratingPractice] = React.useState<
-    "flashcards" | "quiz" | null
-  >(null);
+  const [generatingPractice, setGeneratingPractice] = React.useState<"flashcards" | "quiz" | null>(
+    null
+  );
 
   async function handleGeneratePractice(kind: "flashcards" | "quiz") {
     setGeneratingPractice(kind);

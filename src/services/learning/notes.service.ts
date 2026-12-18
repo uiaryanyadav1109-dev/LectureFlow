@@ -61,7 +61,7 @@ export async function updateNote(
         sourceReferences:
           edited.sourceReferences?.length > 0
             ? edited.sourceReferences
-            : existingTopics[idx]?.sourceReferences ?? [],
+            : (existingTopics[idx]?.sourceReferences ?? []),
       }))
     : undefined;
 

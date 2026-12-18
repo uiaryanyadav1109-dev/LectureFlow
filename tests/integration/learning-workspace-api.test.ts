@@ -116,7 +116,7 @@ describe("Phase 7 Notes, Flashcards & Quizzes API Security", () => {
     expect(quizRes.status).toBe(200);
     expect(quizJson.data.questions[0].correct_answer).toBeUndefined();
 
-    mockSubmitAttempt.mockRejectedValue(new AttemptAlreadySubmittedError("Already submitted"));
+    mockSubmitAttempt.mockRejectedValue(new AttemptAlreadySubmittedError());
     const dupRes = await submitAttemptRoute(
       new Request("http://localhost/api/quiz-attempts/a1/submit", {
         method: "POST",

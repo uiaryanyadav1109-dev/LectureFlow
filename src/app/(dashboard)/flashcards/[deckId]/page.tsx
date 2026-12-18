@@ -28,7 +28,11 @@ export default async function FlashcardDeckPage({
           { label: data.deck.title },
         ]}
       />
-      <FlashcardStudyClient deck={data.deck} initialCards={data.cards} />
+      <FlashcardStudyClient
+        deck={data.deck}
+        initialCards={data.cards}
+        serverNowMs={Date.now()}
+      />
     </div>
   );
 }

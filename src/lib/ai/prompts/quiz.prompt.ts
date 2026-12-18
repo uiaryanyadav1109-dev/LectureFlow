@@ -1,7 +1,4 @@
-import {
-  buildPersonalizationBlock,
-  GROUNDING_RULES,
-} from "@/lib/ai/prompts/explanation.prompt";
+import { buildPersonalizationBlock, GROUNDING_RULES } from "@/lib/ai/prompts/explanation.prompt";
 import type { PersonalizedLearningContext } from "@/lib/geniffy/types";
 
 export function buildQuizPrompt(params: {

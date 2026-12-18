@@ -15,10 +15,7 @@ const genQuizSchema = z.object({
   timeLimitSeconds: z.number().int().min(60).max(3600).nullable().optional(),
 });
 
-export async function POST(
-  request: Request,
-  { params }: { params: Promise<{ id: string }> }
-) {
+export async function POST(request: Request, { params }: { params: Promise<{ id: string }> }) {
   const user = await getCurrentUser();
   if (!user) {
     return NextResponse.json(

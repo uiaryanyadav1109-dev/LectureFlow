@@ -16,7 +16,11 @@ export async function listDecks(userId: string, search?: string) {
   const decks = data ?? [];
   if (!search?.trim()) return decks;
   const q = search.trim().toLowerCase();
-  return decks.filter((d) => String(d.title ?? "").toLowerCase().includes(q));
+  return decks.filter((d) =>
+    String(d.title ?? "")
+      .toLowerCase()
+      .includes(q)
+  );
 }
 
 export async function createCustomDeck(params: {
@@ -183,11 +187,7 @@ export async function deleteFlashcard(userId: string, cardId: string): Promise<b
   return !error && (count ?? 0) > 0;
 }
 
-export async function recordFlashcardReview(
-  userId: string,
-  cardId: string,
-  rating: ReviewRating
-) {
+export async function recordFlashcardReview(userId: string, cardId: string, rating: ReviewRating) {
   const supabase = await createClient();
   const { data: card } = await supabase
     .from("flashcards")
