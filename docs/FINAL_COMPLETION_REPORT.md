@@ -18,22 +18,22 @@ LectureFlow has been implemented across Phases 1–10, including Authentication 
 
 ## 3. Production Readiness Checklist
 
-| Item | Status | Notes |
-|---|---|---|
-| Next.js App Router, TypeScript strict, Tailwind v4 | **Complete** | Implemented across `src/`. |
-| Supabase Auth + Middleware + `requireUser()` | **Complete** | Email verification, password reset, and route guards implemented. |
-| PostgreSQL Migrations (`001`–`007`) & RLS Policies | **Complete** | All migrations written; apply to target Supabase project before launch. |
-| Geniffy Server-Side Persistent Memory | **Complete** | Isolated per-user space, search, forget, and `FORGET_ALL` with graceful fallback. |
-| Lecture Import, Storage & Transcript Pipeline | **Complete** | YouTube metadata + `.txt`/`.srt`/`.vtt` + pasted notes + private bucket. |
-| OpenAI Structured Generation & AI Tutor (SSE + FTS) | **Complete** | Zod Structured Outputs, chunking, source snapping, 5 tutor modes. |
-| Notes, SM-2 Flashcards, Server-Graded Quizzes | **Complete** | Autosave, bookmarks, exports, 3D flip, answer protection. |
-| Revision Planner & Real Learning Analytics | **Complete** | Deterministic scheduler, study session tracker, timezone streaks, Recharts. |
-| Vector Brand Assets, `BrandLogo`, `robots.ts`, `sitemap.ts`, `manifest.ts` | **Complete** | Integrated across marketing, auth, dashboard, and root metadata. |
-| PNG/ICO Favicon Assets (`180x180`, `192x192`, `512x512`, `.ico`) | **Requires manual configuration** | Run `generate-icons.mjs` via terminal (awaiting user permission). |
-| TypeScript, ESLint, Prettier, Vitest & Production Build | **Requires manual configuration** | Must be re-executed after latest `robots.ts` / `sitemap.ts` / `BrandLogo` edits. |
-| Playwright E2E Interaction Tests (`tests/e2e/interactions.spec.ts`) | **Requires manual configuration** | Run against local server with terminal permission. |
-| Live `.env.local` Credentials & Supabase URL Config | **Requires manual configuration** | Populate `NEXT_PUBLIC_SUPABASE_*`, `SUPABASE_SERVICE_ROLE_KEY`, `OPENAI_API_KEY`, `GENIFFY_API_KEY`, `YOUTUBE_API_KEY`, `NEXT_PUBLIC_SITE_URL` in deployment host. |
-| Public Deployment (Vercel / Custom Domain) | **Blocked** | Intentionally withheld per user rule ("do not deploy publicly without explicit approval"). |
+| Item                                                                       | Status                            | Notes                                                                                                                                                                                    |
+| -------------------------------------------------------------------------- | --------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Next.js App Router, TypeScript strict, Tailwind v4                         | **Complete**                      | Implemented across `src/`.                                                                                                                                                               |
+| Supabase Auth + Middleware + `requireUser()`                               | **Complete**                      | Email verification, password reset, and route guards implemented.                                                                                                                        |
+| PostgreSQL Migrations (`001`–`007`) & RLS Policies                         | **Complete**                      | All migrations written; apply to target Supabase project before launch.                                                                                                                  |
+| Geniffy Server-Side Persistent Memory                                      | **Complete**                      | Isolated per-user space, search, forget, and `FORGET_ALL` with graceful fallback.                                                                                                        |
+| Lecture Import, Storage & Transcript Pipeline                              | **Complete**                      | YouTube metadata + `.txt`/`.srt`/`.vtt` + pasted notes + private bucket.                                                                                                                 |
+| OpenAI Structured Generation & AI Tutor (SSE + FTS)                        | **Complete**                      | Zod Structured Outputs, chunking, source snapping, 5 tutor modes.                                                                                                                        |
+| Notes, SM-2 Flashcards, Server-Graded Quizzes                              | **Complete**                      | Autosave, bookmarks, exports, 3D flip, answer protection.                                                                                                                                |
+| Revision Planner & Real Learning Analytics                                 | **Complete**                      | Deterministic scheduler, study session tracker, timezone streaks, Recharts.                                                                                                              |
+| Vector Brand Assets, `BrandLogo`, `robots.ts`, `sitemap.ts`, `manifest.ts` | **Complete**                      | Integrated across marketing, auth, dashboard, and root metadata.                                                                                                                         |
+| PNG/ICO Favicon Assets (`180x180`, `192x192`, `512x512`, `.ico`)           | **Complete**                      | Generated `public/apple-touch-icon.png`, `public/icon-192.png`, `public/icon-512.png`, and `public/favicon.ico`.                                                                         |
+| TypeScript, ESLint, Prettier, Vitest & Production Build                    | **Complete**                      | `format:check`, `typecheck`, `lint` (0 errors, 0 warnings), `vitest run` (16 files / 71 tests passed, 1 live-RLS test skipped), and `next build` (40/40 static + dynamic routes) passed. |
+| Playwright E2E Interaction Tests (`tests/e2e/interactions.spec.ts`)        | **Complete**                      | `8 passed` across landing, auth validation/toggle, protected-route gating, and `360px`/`390px`/`768px`/`1024px`/`1440px` viewports.                                                      |
+| Live `.env.local` Credentials & Supabase URL Config                        | **Requires manual configuration** | Populate `NEXT_PUBLIC_SUPABASE_*`, `SUPABASE_SERVICE_ROLE_KEY`, `OPENAI_API_KEY`, `GENIFFY_API_KEY`, `YOUTUBE_API_KEY`, `NEXT_PUBLIC_SITE_URL` in deployment host.                       |
+| Public Deployment (Vercel / Custom Domain)                                 | **Blocked**                       | Intentionally withheld per user rule ("do not deploy publicly without explicit approval").                                                                                               |
 
 ---
 

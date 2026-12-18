@@ -26,8 +26,8 @@ export function ScrollReveal({ children, className, delayMs = 0 }: ScrollRevealP
       window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 
     if (prefersReduced || typeof IntersectionObserver === "undefined") {
-      setVisible(true);
-      return;
+      const rafId = window.requestAnimationFrame(() => setVisible(true));
+      return () => window.cancelAnimationFrame(rafId);
     }
 
     const observer = new IntersectionObserver(

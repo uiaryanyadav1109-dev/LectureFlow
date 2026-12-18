@@ -122,20 +122,20 @@ flowchart LR
 
 ## Technology Stack
 
-| Layer | Technology |
-|---|---|
-| Frontend | Next.js 15 (App Router), React 19, Lucide React, Sonner, `next-themes` |
-| Backend | Next.js Route Handlers & Server Components (`server-only`) |
-| Language | TypeScript (strict mode) |
-| Styling | Tailwind CSS v4, Radix UI (`@radix-ui/react-dialog`, `tabs`, `tooltip`, `avatar`, `progress`, `separator`, `slot`), CSS keyframe motion system |
-| Database | Supabase PostgreSQL with Row Level Security (RLS) & full-text search |
-| Storage | Supabase Storage (private `lecture-sources` bucket) |
-| Authentication | Supabase Auth (`@supabase/ssr`, `@supabase/supabase-js`) |
-| AI | OpenAI SDK (`openai`) with Zod Structured Outputs |
-| Persistent Memory | Geniffy TypeScript SDK (`geniffy`) |
-| Validation | Zod, React Hook Form, `@hookform/resolvers` |
-| Charts | Recharts (`recharts`) |
-| Testing & Tooling | Vitest, Testing Library, Playwright, ESLint, Prettier |
+| Layer             | Technology                                                                                                                                     |
+| ----------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| Frontend          | Next.js 15 (App Router), React 19, Lucide React, Sonner, `next-themes`                                                                         |
+| Backend           | Next.js Route Handlers & Server Components (`server-only`)                                                                                     |
+| Language          | TypeScript (strict mode)                                                                                                                       |
+| Styling           | Tailwind CSS v4, Radix UI (`@radix-ui/react-dialog`, `tabs`, `tooltip`, `avatar`, `progress`, `separator`, `slot`), CSS keyframe motion system |
+| Database          | Supabase PostgreSQL with Row Level Security (RLS) & full-text search                                                                           |
+| Storage           | Supabase Storage (private `lecture-sources` bucket)                                                                                            |
+| Authentication    | Supabase Auth (`@supabase/ssr`, `@supabase/supabase-js`)                                                                                       |
+| AI                | OpenAI SDK (`openai`) with Zod Structured Outputs                                                                                              |
+| Persistent Memory | Geniffy TypeScript SDK (`geniffy`)                                                                                                             |
+| Validation        | Zod, React Hook Form, `@hookform/resolvers`                                                                                                    |
+| Charts            | Recharts (`recharts`)                                                                                                                          |
+| Testing & Tooling | Vitest, Testing Library, Playwright, ESLint, Prettier                                                                                          |
 
 ---
 
@@ -271,15 +271,15 @@ npm run build
 
 ## Environment Variables
 
-| Variable | Scope | Required | Purpose |
-|---|---|---|---|
-| `NEXT_PUBLIC_SUPABASE_URL` | Public & Server | Yes | Supabase project URL |
-| `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Public & Server | Yes | Supabase publishable/anon key for RLS-scoped queries |
-| `SUPABASE_SERVICE_ROLE_KEY` | **Server-only** | For admin/RLS tests | Privileged Supabase key isolated in `src/lib/supabase/admin.ts` |
-| `OPENAI_API_KEY` | **Server-only** | For AI features | OpenAI API key for summaries, notes, flashcards, quizzes, and tutor |
-| `OPENAI_MODEL` | **Server-only** | Optional (default `gpt-4o-mini`) | Configurable OpenAI chat model identifier |
-| `GENIFFY_API_KEY` | **Server-only** | For persistent memory | Geniffy SDK API key for isolated learner memory |
-| `YOUTUBE_API_KEY` | **Server-only** | Optional | YouTube Data API v3 key for rich video metadata (falls back to oEmbed) |
+| Variable                               | Scope           | Required                         | Purpose                                                                |
+| -------------------------------------- | --------------- | -------------------------------- | ---------------------------------------------------------------------- |
+| `NEXT_PUBLIC_SUPABASE_URL`             | Public & Server | Yes                              | Supabase project URL                                                   |
+| `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Public & Server | Yes                              | Supabase publishable/anon key for RLS-scoped queries                   |
+| `SUPABASE_SERVICE_ROLE_KEY`            | **Server-only** | For admin/RLS tests              | Privileged Supabase key isolated in `src/lib/supabase/admin.ts`        |
+| `OPENAI_API_KEY`                       | **Server-only** | For AI features                  | OpenAI API key for summaries, notes, flashcards, quizzes, and tutor    |
+| `OPENAI_MODEL`                         | **Server-only** | Optional (default `gpt-4o-mini`) | Configurable OpenAI chat model identifier                              |
+| `GENIFFY_API_KEY`                      | **Server-only** | For persistent memory            | Geniffy SDK API key for isolated learner memory                        |
+| `YOUTUBE_API_KEY`                      | **Server-only** | Optional                         | YouTube Data API v3 key for rich video metadata (falls back to oEmbed) |
 
 ---
 
@@ -331,40 +331,40 @@ See [docs/DATABASE.md](docs/DATABASE.md) for full column definitions, indexes, a
 
 All `/api/*` routes (except auth callbacks) require an authenticated Supabase session (`401 UNAUTHORIZED` otherwise) and validate payloads with Zod. See [docs/API_SPECIFICATION.md](docs/API_SPECIFICATION.md) for full request/response schemas.
 
-| Endpoint | Methods | Purpose | Auth |
-|---|---|---|---|
-| `/api/auth/logout` | `POST` | Sign out and clear session | Session |
-| `/api/profile` | `GET`, `PATCH` | Read or update learner profile | Required |
-| `/api/lectures` | `GET`, `POST` | List or create lectures | Required |
-| `/api/lectures/youtube-metadata` | `POST` | Validate and fetch YouTube metadata | Required |
-| `/api/lectures/[id]` | `GET`, `PATCH`, `DELETE` | Read, rename, or delete a lecture | Required |
-| `/api/lectures/[id]/upload` | `POST` | Upload `.txt`/`.srt`/`.vtt` to private Storage | Required |
-| `/api/lectures/[id]/process` | `POST` | Parse, normalize, and segment transcript | Required |
-| `/api/lectures/[id]/transcript` | `GET`, `POST` | Read segments or save pasted transcript | Required |
-| `/api/lectures/[id]/generated` | `GET` | Fetch generated summaries, notes, topics & jobs | Required |
-| `/api/lectures/[id]/generate/summary` | `POST` | Generate short/detailed summary | Required |
-| `/api/lectures/[id]/generate/notes` | `POST` | Generate structured notes | Required |
-| `/api/lectures/[id]/generate/topics` | `POST` | Extract lecture topics | Required |
-| `/api/lectures/[id]/generate/flashcards` | `POST` | Generate flashcard deck | Required |
-| `/api/lectures/[id]/generate/quiz` | `POST` | Generate quiz questions | Required |
-| `/api/generations/[id]` | `GET` | Inspect generation job status | Required |
-| `/api/generations/[id]/retry` | `POST` | Retry failed generation job | Required |
-| `/api/notes`, `/api/notes/[id]` | `GET`, `POST`, `PATCH`, `DELETE` | Manage, edit, and bookmark notes | Required |
-| `/api/flashcard-decks`, `/api/flashcard-decks/[id]` | `GET`, `POST`, `DELETE` | List, create, or delete flashcard decks | Required |
-| `/api/flashcards`, `/api/flashcards/[id]` | `POST`, `PATCH`, `DELETE` | Create, edit, or delete flashcards | Required |
-| `/api/flashcards/[id]/review` | `POST` | Record SM-2 review rating | Required |
-| `/api/quizzes/[id]`, `/api/quizzes/[id]/attempts` | `GET`, `DELETE`, `POST` | Fetch/delete quiz or start attempt | Required |
-| `/api/quiz-attempts/[id]/submit`, `/results` | `POST`, `GET` | Grade attempt server-side or view results | Required |
-| `/api/tutor/conversations` | `GET`, `POST` | List or create tutor conversations | Required |
-| `/api/tutor/conversations/[id]` | `GET`, `PATCH`, `DELETE` | Load, update mode/lecture, or delete chat | Required |
-| `/api/tutor/conversations/[id]/messages` | `POST` | Send message (SSE streamed response) | Required |
-| `/api/tutor/conversations/[id]/regenerate` | `POST` | Regenerate last assistant response (SSE) | Required |
-| `/api/tutor/conversations/[id]/feedback` | `POST` | Save explicit preference/goal/struggle to Geniffy | Required |
-| `/api/revision`, `/api/revision/goals` | `GET`, `POST` | View revision plan or upsert study goals | Required |
-| `/api/revision/generate`, `/api/revision/[taskId]` | `POST`, `PATCH` | Generate deterministic schedule or update task | Required |
-| `/api/study-sessions`, `/api/study-sessions/[id]/end` | `GET`, `POST` | Start/check active study session or end & save | Required |
-| `/api/analytics` | `GET` | Fetch real activity metrics, streaks & mastery | Required |
-| `/api/memory`, `/search`, `/preferences`, `/forget` | `GET`, `POST`, `DELETE` | Inspect, search, update, or erase Geniffy memory | Required |
+| Endpoint                                              | Methods                          | Purpose                                           | Auth     |
+| ----------------------------------------------------- | -------------------------------- | ------------------------------------------------- | -------- |
+| `/api/auth/logout`                                    | `POST`                           | Sign out and clear session                        | Session  |
+| `/api/profile`                                        | `GET`, `PATCH`                   | Read or update learner profile                    | Required |
+| `/api/lectures`                                       | `GET`, `POST`                    | List or create lectures                           | Required |
+| `/api/lectures/youtube-metadata`                      | `POST`                           | Validate and fetch YouTube metadata               | Required |
+| `/api/lectures/[id]`                                  | `GET`, `PATCH`, `DELETE`         | Read, rename, or delete a lecture                 | Required |
+| `/api/lectures/[id]/upload`                           | `POST`                           | Upload `.txt`/`.srt`/`.vtt` to private Storage    | Required |
+| `/api/lectures/[id]/process`                          | `POST`                           | Parse, normalize, and segment transcript          | Required |
+| `/api/lectures/[id]/transcript`                       | `GET`, `POST`                    | Read segments or save pasted transcript           | Required |
+| `/api/lectures/[id]/generated`                        | `GET`                            | Fetch generated summaries, notes, topics & jobs   | Required |
+| `/api/lectures/[id]/generate/summary`                 | `POST`                           | Generate short/detailed summary                   | Required |
+| `/api/lectures/[id]/generate/notes`                   | `POST`                           | Generate structured notes                         | Required |
+| `/api/lectures/[id]/generate/topics`                  | `POST`                           | Extract lecture topics                            | Required |
+| `/api/lectures/[id]/generate/flashcards`              | `POST`                           | Generate flashcard deck                           | Required |
+| `/api/lectures/[id]/generate/quiz`                    | `POST`                           | Generate quiz questions                           | Required |
+| `/api/generations/[id]`                               | `GET`                            | Inspect generation job status                     | Required |
+| `/api/generations/[id]/retry`                         | `POST`                           | Retry failed generation job                       | Required |
+| `/api/notes`, `/api/notes/[id]`                       | `GET`, `POST`, `PATCH`, `DELETE` | Manage, edit, and bookmark notes                  | Required |
+| `/api/flashcard-decks`, `/api/flashcard-decks/[id]`   | `GET`, `POST`, `DELETE`          | List, create, or delete flashcard decks           | Required |
+| `/api/flashcards`, `/api/flashcards/[id]`             | `POST`, `PATCH`, `DELETE`        | Create, edit, or delete flashcards                | Required |
+| `/api/flashcards/[id]/review`                         | `POST`                           | Record SM-2 review rating                         | Required |
+| `/api/quizzes/[id]`, `/api/quizzes/[id]/attempts`     | `GET`, `DELETE`, `POST`          | Fetch/delete quiz or start attempt                | Required |
+| `/api/quiz-attempts/[id]/submit`, `/results`          | `POST`, `GET`                    | Grade attempt server-side or view results         | Required |
+| `/api/tutor/conversations`                            | `GET`, `POST`                    | List or create tutor conversations                | Required |
+| `/api/tutor/conversations/[id]`                       | `GET`, `PATCH`, `DELETE`         | Load, update mode/lecture, or delete chat         | Required |
+| `/api/tutor/conversations/[id]/messages`              | `POST`                           | Send message (SSE streamed response)              | Required |
+| `/api/tutor/conversations/[id]/regenerate`            | `POST`                           | Regenerate last assistant response (SSE)          | Required |
+| `/api/tutor/conversations/[id]/feedback`              | `POST`                           | Save explicit preference/goal/struggle to Geniffy | Required |
+| `/api/revision`, `/api/revision/goals`                | `GET`, `POST`                    | View revision plan or upsert study goals          | Required |
+| `/api/revision/generate`, `/api/revision/[taskId]`    | `POST`, `PATCH`                  | Generate deterministic schedule or update task    | Required |
+| `/api/study-sessions`, `/api/study-sessions/[id]/end` | `GET`, `POST`                    | Start/check active study session or end & save    | Required |
+| `/api/analytics`                                      | `GET`                            | Fetch real activity metrics, streaks & mastery    | Required |
+| `/api/memory`, `/search`, `/preferences`, `/forget`   | `GET`, `POST`, `DELETE`          | Inspect, search, update, or erase Geniffy memory  | Required |
 
 ---
 

@@ -207,7 +207,8 @@ export function LectureList({ initialLectures }: { initialLectures: Lecture[] })
             <DialogTitle>Delete Lecture</DialogTitle>
             <DialogDescription>
               Are you sure you want to delete &ldquo;{confirmDeleteLecture?.title}&rdquo;? This will
-              permanently remove the lecture, its transcript segments, and generated study materials.
+              permanently remove the lecture, its transcript segments, and generated study
+              materials.
             </DialogDescription>
           </DialogHeader>
           <DialogFooter>

@@ -13,6 +13,7 @@
 **Target Users:** University students, self-learners, and technical exam/interview candidates studying from recorded lectures and course notes.
 
 **The Problem:**
+
 1. Long video lectures are painful to review before exams.
 2. Transcripts are flat walls of text without topic hierarchy, definitions, or active recall.
 3. Passive watching creates an illusion of competence without revealing weak topics.
@@ -25,6 +26,7 @@
 LectureFlow turns imported lectures and transcripts into a closed-loop study workspace—**Summaries, Editable Smart Notes, SM-2 Flashcards, Server-Graded Quizzes, a Source-Grounded AI Tutor, Deterministic Revision Plans, and Real Learning Analytics**—connected across sessions by **Geniffy Persistent Learner Memory**.
 
 Unlike generic chat wrappers:
+
 - **Strict Grounding:** Every generated note, flashcard, quiz question, and tutor citation is anchored to real `transcript_segments` and timestamps.
 - **Verified Memory Only:** Geniffy stores only explicit learner preferences, confirmed study goals, completed revision tasks, and verified quiz outcomes—never unverified AI guesses.
 - **Honest YouTube Handling:** Respects official YouTube Data API restrictions (metadata retrieval + graceful `.txt`/`.srt`/`.vtt` upload or pasted-notes fallback when captions are unavailable).

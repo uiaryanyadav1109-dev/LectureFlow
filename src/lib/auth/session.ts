@@ -5,6 +5,10 @@ import { createClient } from "@/lib/supabase/server";
 import type { Profile } from "@/types/database";
 
 export async function getCurrentUser(): Promise<User | null> {
+  if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY) {
+    return null;
+  }
+
   const supabase = await createClient();
   const {
     data: { user },
@@ -18,10 +22,13 @@ export async function getCurrentUser(): Promise<User | null> {
   return user;
 }
 
-export async function requireUser(redirectTo = "/login"): Promise<User> {
+export async function requireUser(nextOrLoginPath = "/login"): Promise<User> {
   const user = await getCurrentUser();
   if (!user) {
-    redirect(redirectTo);
+    if (!nextOrLoginPath || nextOrLoginPath === "/login" || nextOrLoginPath.startsWith("/login?")) {
+      redirect("/login");
+    }
+    redirect(`/login?redirectTo=${encodeURIComponent(nextOrLoginPath)}`);
   }
   return user;
 }

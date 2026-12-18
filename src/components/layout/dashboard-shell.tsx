@@ -235,7 +235,11 @@ export function DashboardShell({
           </div>
         </header>
 
-        <main key={pathname} id="main-workspace" className="animate-lf-page flex-1 p-4 sm:p-6 lg:p-8">
+        <main
+          key={pathname}
+          id="main-workspace"
+          className="animate-lf-page flex-1 p-4 sm:p-6 lg:p-8"
+        >
           {children}
         </main>
       </div>

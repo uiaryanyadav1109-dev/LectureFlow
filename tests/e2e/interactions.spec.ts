@@ -57,7 +57,8 @@ test.describe("LectureFlow Interaction & Responsiveness Audit", () => {
 
     // Submit empty login form to trigger Zod validation
     await page.getByRole("button", { name: /Sign in/i }).click();
-    await expect(page.locator("text=valid email").or(page.locator("text=required"))).toBeVisible();
+    await expect(page.getByText("Enter a valid email address")).toBeVisible();
+    await expect(page.getByText("Password is required")).toBeVisible();
 
     // Navigate to Forgot Password
     await page.getByRole("link", { name: /Forgot password/i }).click();

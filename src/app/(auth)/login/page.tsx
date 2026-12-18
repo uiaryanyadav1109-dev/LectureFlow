@@ -19,9 +19,14 @@ function LoginForm() {
   const searchParams = useSearchParams();
   const redirectTo = searchParams.get("redirectTo");
   const urlError = searchParams.get("error");
+  const setupNotice = searchParams.get("setup");
 
   const [serverError, setServerError] = React.useState<string | null>(
-    urlError ? "Your verification or recovery link is invalid or has expired." : null
+    urlError
+      ? "Your verification or recovery link is invalid or has expired."
+      : setupNotice === "supabase"
+        ? "Supabase environment variables are not configured yet. Copy .env.example to .env.local, add NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY, and restart the server."
+        : null
   );
 
   const {
